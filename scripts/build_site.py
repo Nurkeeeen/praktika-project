@@ -40,6 +40,7 @@ LABS = [
     ("lz4", 4, "ЛЗ4_Требования_story_map_НФТ.docx"),
     ("lz5", 5, "ЛЗ5_WBS_релизы_зависимости.docx"),
     ("lz6", 6, "ЛЗ6_Прогноз_сроков_Монте-Карло.docx"),
+    ("lz7", 7, "ЛЗ7_Риски_угрозы_соответствие.docx"),
 ]
 BLIP = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
@@ -187,6 +188,29 @@ def forecast_data() -> dict:
             "items": int(f.hist.group(1))}
 
 
+def risk_data() -> dict:
+    import build_threat_model as tm
+
+    raid = yaml.safe_load((ROOT / "docs" / "risk" / "raid.yaml").read_text(encoding="utf-8"))
+    risks = sorted(raid["risks"], key=lambda r: (-r["p"] * r["i"], -r["i"], r["id"]))
+    scans = ROOT / "docs" / "risk" / "scans"
+    trivy = scans / "trivy-report.json"
+    tv = json.loads(trivy.read_text(encoding="utf-8")) if trivy.exists() else {}
+
+    def count(key: str) -> int:
+        return sum(len(r.get(key) or []) for r in tv.get("Results", []))
+
+    osv = json.loads((scans / "osv-installed.json").read_text(encoding="utf-8"))
+    return {"risks": risks, "issues": raid["issues"], "mitigations": raid["mitigations"],
+            "threats": [{"el": t[0], "kind": tm.RU[t[1]], "sev": t[2], "status": t[3], "title": t[4]}
+                        for t in tm.THREATS],
+            "scans": {"gitleaks": len(json.loads((scans / "gitleaks-report.json").read_text(encoding="utf-8"))),
+                      "trivy": {"vulns": count("Vulnerabilities"), "secrets": count("Secrets"),
+                                "misconfig": count("Misconfigurations")} if tv else None,
+                      "osv": {k: {"version": v["version"], "n": len(v["vulns"])} for k, v in osv["results"].items()
+                              if v["vulns"]}}}
+
+
 def git_sha() -> str:
     sha = os.environ.get("GITHUB_SHA")
     if sha:
@@ -225,10 +249,13 @@ def main() -> None:
     shutil.copy(ROOT / "docs" / "requirements" / "story-map.png", assets / "story-map.png")
     pictures = [ROOT / "docs" / "planning" / f for f in ("wbs.png", "releases.png", "dependencies.png", "capacity.png")]
     pictures += [ROOT / "analytics" / f for f in ("forecast-slide.png", "fig-forecast.png")]
+    pictures += [ROOT / "docs" / "risk" / f for f in ("heatmap.png", "threat-model.png")]
     for src in pictures:
         shutil.copy(src, assets / src.name)
     for src, kind, label in [(ROOT / "analytics" / "monte_carlo.ipynb", "Jupyter", "Notebook Монте-Карло (выполнен)"),
-                             (ROOT / "analytics" / "forecast-slide.png", "PNG", "Слайд «Когда будет готово»")]:
+                             (ROOT / "analytics" / "forecast-slide.png", "PNG", "Слайд «Когда будет готово»"),
+                             (ROOT / "docs" / "risk" / "threat-model.json", "Threat Dragon",
+                              "Модель угроз STRIDE (открыть в OWASP Threat Dragon)")]:
         shutil.copy(src, files / src.name)
         downloads.append({"name": label, "file": f"files/{src.name}", "kind": kind})
 
@@ -251,6 +278,7 @@ def main() -> None:
         "finance": finance(),
         "planning": planning_data(),
         "forecast": forecast_data(),
+        "risk": risk_data(),
         "backlog": backlog,
         "nfr": yaml.safe_load((req / "nfr.yaml").read_text(encoding="utf-8")),
         "adr": [{"id": p.stem[:4], "html": md_html(p)} for p in sorted((ROOT / "docs" / "adr").glob("0*.md"))

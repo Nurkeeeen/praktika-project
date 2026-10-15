@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.0"
+  },
+  "ReportID": "01a13f62-bde1-7af6-9f05-22cf3f92b9cd",
+  "CreatedAt": "2026-10-15T16:46:38.1777185+05:00",
+  "ArtifactID": "sha256:c9c99951adf6dc1f1242d0a280a25c283cb384d58d475dfbe7075402597a12b8",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/Nurkeeeen/praktika-project.git",
+    "Branch": "feature/зс5-6-планирование",
+    "Commit": "e62cda4e1298210352e12513017f57cec28a7815",
+    "CommitMsg": "Исправлено написание имени: Зият Нұркен\n\nCo-Authored-By: Claude Opus 5.5 \u003cnoreply@anthropic.com\u003e",
+    "Author": "Nurken \u003cnurik.ziyat@gmail.com\u003e",
+    "Committer": "Nurken \u003cnurik.ziyat@gmail.com\u003e"
+  }
+}

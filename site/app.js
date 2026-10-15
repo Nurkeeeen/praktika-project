@@ -394,6 +394,52 @@
       ${report("lz6")}`;
   }
 
+  /* ---------------- ЛЗ 7 ---------------- */
+  function renderLz7() {
+    const K = D.risk;
+    const owner = { PM: "Бекмағанбет Әлібек", BA: "Зият Нұркен" };
+    const sc = (r) => r.p * r.i;
+    const high = K.threats.filter((t) => t.sev === "High" && t.status === "Open").length;
+    const osv = Object.entries(K.scans.osv).map(([k, v]) => `${k} ${v.version}: ${v.n}`).join(", ");
+    const dmy = (iso) => iso.split("-").reverse().join(".");
+    $("#lz7").innerHTML = header("lz7", "Неделя 7", "Реестр рисков, модель угроз и чек-лист соответствия",
+      "Pre-mortem «проект провалился — почему?» дал 24 риска. У каждого есть персональный владелец, наблюдаемый триггер с порогом или датой, стратегия и план реагирования. Ключевой компонент разобран по STRIDE в формате OWASP Threat Dragon, репозиторий проверен gitleaks, Trivy и по базе OSV.") +
+      tiles([
+        { label: "Рисков в RAID-логе", value: K.risks.length, hint: `в красной зоне: ${K.risks.filter((r) => sc(r) >= 15).length}` },
+        { label: "Угроз STRIDE", value: K.threats.length, hint: `открытых High: ${high} — почти все из-за отсутствия входа в прототипе` },
+        { label: "gitleaks: секретов", value: K.scans.gitleaks, hint: "вся история git" },
+        { label: "Уязвимые библиотеки", value: Object.keys(K.scans.osv).length, hint: osv ? `${osv} → обновлено` : "не найдено" },
+      ]) +
+      `<div class="grid two">
+        <figure class="card figure"><img src="assets/heatmap.png" alt="Карта рисков: вероятность и влияние" loading="lazy"></figure>
+        <div>${table([
+          { label: "ID", key: "id", cls: () => "nowrap" }, { label: "Топ-5 рисков", key: "title" },
+          { label: "Оценка", num: true, get: (r) => sc(r) }, { label: "Владелец", get: (r) => owner[r.owner] },
+        ], K.risks.slice(0, 5))}</div>
+      </div>
+      <h3 class="sub">Все риски</h3>
+      ${table([
+        { label: "ID", key: "id", cls: () => "nowrap" }, { label: "Риск", key: "title" },
+        { label: "В×Вл", num: true, get: (r) => `${r.p}×${r.i}=${sc(r)}`, cls: (r) => (sc(r) >= 15 ? "neg" : "") },
+        { label: "Владелец", get: (r) => owner[r.owner] }, { label: "Стратегия", key: "strategy" },
+        { label: "Триггер", key: "trigger" }, { label: "Пересмотр", get: (r) => dmy(r.review), cls: () => "nowrap" },
+      ], K.risks, { scroll: true })}
+      <h3 class="sub">Модель угроз STRIDE: API заявок и статусов</h3>
+      <figure class="card figure"><a href="assets/threat-model.png" target="_blank" rel="noopener"><img src="assets/threat-model.png" alt="Потоки данных и границы доверия компонента" loading="lazy"></a>
+        <figcaption>Красным — элементы с открытыми угрозами. Файл для OWASP Threat Dragon — в разделе «Файлы».</figcaption></figure>
+      <div style="height:12px"></div>
+      ${table([
+        { label: "STRIDE", key: "kind" }, { label: "Угроза", key: "title" },
+        { label: "Серьёзность", key: "sev" }, { label: "Статус", get: (t) => (t.status === "Mitigated" ? "закрыта" : "открыта") },
+      ], K.threats, { scroll: true })}
+      <h3 class="sub">Меры в бэклоге</h3>
+      ${table([
+        { label: "Задача", get: (m) => `${m.id}. ${m.title}` }, { label: "Риск", key: "risk" },
+        { label: "Владелец", get: (m) => owner[m.owner] }, { label: "Срок", get: (m) => dmy(m.due), cls: () => "nowrap" },
+      ], K.mitigations)}
+      ${report("lz7")}`;
+  }
+
   /* ---------------- Базы данных ---------------- */
   function renderDb() {
     const db = D.db;
@@ -517,6 +563,7 @@ python -m uvicorn app.main:app --port 8000</code></pre>
   renderLz4();
   renderLz5();
   renderLz6();
+  renderLz7();
   renderDb();
   renderAdr();
   renderFiles();

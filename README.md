@@ -81,6 +81,7 @@ erDiagram
 | 4 | Стейкхолдеры, коммуникации, интервью, story map, бэклог (20 историй), 18 НФТ | [docs/lz4-requirements.md](docs/lz4-requirements.md), [docs/requirements/](docs/requirements/) |
 | 5 | WBS, план релизов, карта зависимостей, RACI, capacity | [docs/lz5-planning.md](docs/lz5-planning.md), [docs/planning/](docs/planning/) |
 | 6 | Прогноз сроков Монте-Карло, слайд для заказчика, покер планирования | [docs/lz6-forecast.md](docs/lz6-forecast.md), [analytics/monte_carlo.ipynb](analytics/monte_carlo.ipynb) |
+| 7 | RAID-лог (24 риска), модель угроз STRIDE (Threat Dragon), gitleaks/Trivy/OSV, чек-лист соответствия | [docs/lz7-risks.md](docs/lz7-risks.md), [docs/risk/](docs/risk/) |
 
 Полный чек-лист портфолио до недели 15 — [docs/portfolio-checklist.md](docs/portfolio-checklist.md).
 

@@ -14,7 +14,7 @@
 | 5 | WBS, план релизов, карта зависимостей, RACI, capacity | `docs/lz5-planning.md`, `docs/planning/` | ✅ |
 | 6 | Монте-Карло прогноз сроков (notebook) и слайд | `analytics/monte_carlo.ipynb`, `docs/lz6-forecast.md` | ✅ |
 | 6 | Покер планирования на 10 историях | `analytics/planning_poker.csv` | 🟡 шаблон готов, провести командой |
-| 7 | RAID-журнал, модель угроз, чек-лист соответствия, отчёт Trivy/gitleaks | `docs/risk/` | ⬜ |
+| 7 | RAID-журнал, модель угроз, чек-лист соответствия, отчёт Trivy/gitleaks | `docs/lz7-risks.md`, `docs/risk/` | ✅ (pre-mortem — провести командой) |
 | 8 | SoW, SLA/SLO, бюджет и юнит-экономика | `docs/contract/` | ⬜ |
 | 9 | Метрики потока за 2 спринта, протоколы ретро | `docs/sprints/` | ⬜ |
 | 10 | CI/CD-пайплайн, DORA-дашборд, чек-лист отката | `.github/workflows/`, `docs/dora.md` | 🟡 CI есть (lint + tests) |

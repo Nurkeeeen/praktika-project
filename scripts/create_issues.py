@@ -1,4 +1,4 @@
-"""Заносит бэклог из docs/requirements/stories.yaml в GitHub Issues (ЗС 4, п. 4).
+"""Заносит бэклог (ЗС 4) и меры снижения риска из RAID-лога (ЗС 7) в GitHub Issues.
 
 Нужен GitHub CLI: https://cli.github.com, затем `gh auth login`.
 Запуск из корня репозитория:
@@ -19,13 +19,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = yaml.safe_load((ROOT / "docs" / "requirements" / "stories.yaml").read_text(encoding="utf-8"))
+RAID = yaml.safe_load((ROOT / "docs" / "risk" / "raid.yaml").read_text(encoding="utf-8"))
+OWNER = {"PM": "Бекмағанбет Әлібек", "BA": "Зият Нұркен"}
 RELEASE_LABEL = {"skeleton": "release:skeleton", "mvp": "release:mvp", "r2": "release:r2", "later": "release:later"}
 PRIORITY = {"skeleton": "priority:high", "mvp": "priority:high", "r2": "priority:medium", "later": "priority:low"}
 LABELS = {
     "type:epic": "3E4B9E", "type:story": "1D76DB", "type:spike": "FBCA04", "type:change-request": "B60205",
     "priority:high": "B60205", "priority:medium": "D93F0B", "priority:low": "C2E0C6",
     "release:skeleton": "F76707", "release:mvp": "FAB005", "release:r2": "4DABF7", "release:later": "ADB5BD",
-    "зс-4": "EDEDED",
+    "зс-4": "EDEDED", "зс-7": "EDEDED", "type:task": "0E8A16", "risk": "B60205",
 }
 
 
@@ -73,6 +75,23 @@ def main() -> None:
         ])
         labels = ",".join([kind, PRIORITY[s["release"]], RELEASE_LABEL[s["release"]], "зс-4"])
         gh("issue", "create", "--title", title, "--label", labels, "--body", body, dry=dry)
+        print("создано:", title)
+
+    # Меры снижения риска из RAID-лога (ЗС 7)
+    risks = {r["id"]: r for r in RAID["risks"]}
+    for m in RAID["mitigations"]:
+        due = ".".join(reversed(m["due"].split("-")))
+        title = f"[ЗС-7] {m['id']} {m['title']} (до {due})"
+        if title in have:
+            continue
+        r = risks[m["risk"]]
+        body = "\n".join([
+            f"Мера снижения риска **{r['id']} {r['title']}** (оценка {r['p'] * r['i']}).", "",
+            f"**Триггер риска:** {r['trigger']}", "",
+            f"**Готово, когда:** {m['done']}", "",
+            f"**Владелец:** {OWNER[m['owner']]} · **Срок:** {due}",
+        ])
+        gh("issue", "create", "--title", title, "--label", "type:task,risk,priority:high,зс-7", "--body", body, dry=dry)
         print("создано:", title)
 
 

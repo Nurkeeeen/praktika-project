@@ -1,0 +1,199 @@
+{
+ "source": "api.osv.dev",
+ "date": "2026-10-15",
+ "results": {
+  "fastapi": {
+   "version": "0.141.1",
+   "vulns": []
+  },
+  "starlette": {
+   "version": "1.7.0",
+   "vulns": []
+  },
+  "uvicorn": {
+   "version": "0.53.0",
+   "vulns": []
+  },
+  "pydantic": {
+   "version": "2.13.5",
+   "vulns": []
+  },
+  "email-validator": {
+   "version": "2.3.0",
+   "vulns": []
+  },
+  "httpx": {
+   "version": "0.28.1",
+   "vulns": []
+  },
+  "openpyxl": {
+   "version": "3.1.5",
+   "vulns": []
+  },
+  "python-docx": {
+   "version": "1.2.0",
+   "vulns": []
+  },
+  "pyyaml": {
+   "version": "6.0.3",
+   "vulns": []
+  },
+  "markdown": {
+   "version": "3.11",
+   "vulns": []
+  },
+  "pillow": {
+   "version": "12.1.1",
+   "vulns": [
+    {
+     "id": "GHSA-45hq-cxwh-f6vc",
+     "summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection b"
+    },
+    {
+     "id": "GHSA-4x4j-2g7c-83w6",
+     "summary": "Pillow: WindowsViewer.get_command() OS command injection via unescaped shell path"
+    },
+    {
+     "id": "GHSA-5x94-69rx-g8h2",
+     "summary": "Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`"
+    },
+    {
+     "id": "GHSA-5xmw-vc9v-4wf2",
+     "summary": "Pillow has a heap buffer overflow with nested list coordinates"
+    },
+    {
+     "id": "GHSA-62p4-gmf7-7g93",
+     "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA fil"
+    },
+    {
+     "id": "GHSA-6r8x-57c9-28j4",
+     "summary": "Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow"
+    },
+    {
+     "id": "GHSA-8v84-f9pq-wr9x",
+     "summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check("
+    },
+    {
+     "id": "GHSA-9hw9-ch79-4vh6",
+     "summary": "Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mi"
+    },
+    {
+     "id": "GHSA-fj7v-r99m-22gq",
+     "summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images"
+    },
+    {
+     "id": "GHSA-jjj6-mw9f-p565",
+     "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()"
+    },
+    {
+     "id": "GHSA-pg7v-jwj7-p798",
+     "summary": "Pillow EpsImagePlugin negative %%BeginBinary byte count causes infinite loop denial of service"
+    },
+    {
+     "id": "GHSA-phj9-mv4w-65pm",
+     "summary": "Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`"
+    },
+    {
+     "id": "GHSA-pwv6-vv43-88gr",
+     "summary": "Pillow has an OOB Write with Invalid PSD Tile Extents (Integer Overflow)"
+    },
+    {
+     "id": "GHSA-r73j-pqj5-w3x7",
+     "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)"
+    },
+    {
+     "id": "GHSA-vjc4-5qp5-m44j",
+     "summary": "Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service"
+    },
+    {
+     "id": "GHSA-whj4-6x5x-4v2j",
+     "summary": "FITS GZIP decompression bomb in Pillow"
+    },
+    {
+     "id": "GHSA-wjx4-4jcj-g98j",
+     "summary": "Pillow has an integer overflow when processing fonts"
+    },
+    {
+     "id": "GHSA-xj96-63gp-2gmr",
+     "summary": "Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`"
+    },
+    {
+     "id": "PYSEC-2026-165",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2250",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2251",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2252",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2253",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2254",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2255",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2256",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2257",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-2874",
+     "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)"
+    },
+    {
+     "id": "PYSEC-2026-3451",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-3452",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-3453",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-3454",
+     "summary": ""
+    },
+    {
+     "id": "PYSEC-2026-3493",
+     "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA fil"
+    },
+    {
+     "id": "PYSEC-2026-3494",
+     "summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images"
+    },
+    {
+     "id": "PYSEC-2026-3495",
+     "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()"
+    },
+    {
+     "id": "PYSEC-2026-3496",
+     "summary": "Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service"
+    }
+   ]
+  },
+  "nbformat": {
+   "version": "5.11.1",
+   "vulns": []
+  }
+ }
+}
