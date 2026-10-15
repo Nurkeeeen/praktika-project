@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ v.title }}{% endblock %}
+{% block content %}
+<a href="/">← Все места</a>
+<div class="grid cols-2" style="margin-top:12px">
+  <div class="card">
+    <div class="eyebrow">{{ 'Работа' if v.kind == 'job' else 'Практика' }} · {{ v.city }} · {{ FORMATS[v.work_format] }}</div>
+    <h1 style="margin-top:6px">{{ v.title }}</h1>
+    <p class="muted">{{ v.employer }}</p>
+    <h2>Что нужно уметь</h2>
+    <div class="skills">{% for s in v.skills_required.split(';') if s %}<span>{{ s }}</span>{% endfor %}</div>
+    <h2>Условия</h2>
+    <p>Мест: {{ v.slots }}. Приём заявок до {{ v.deadline[8:10] }}.{{ v.deadline[5:7] }}.{{ v.deadline[:4] }}.
+    {% if v.salary_from %}Оплата: {{ v.salary_from }}–{{ v.salary_to or '…' }} ₸.{% endif %}</p>
+  </div>
+  <div class="card">
+    {% if not is_open %}
+      <h2 style="margin-top:0">Приём заявок закрыт</h2>
+      <p class="muted">Срок подачи прошёл или вакансия закрыта.</p>
+    {% elif applied %}
+      <h2 style="margin-top:0">Вы уже подали заявку</h2>
+      <p><span class="status {{ applied.status }}">{{ STATUS_LABELS[applied.status] }}</span></p>
+      <a class="btn btn-ghost" href="/my">Мои заявки</a>
+    {% elif user and user.role == 'student' %}
+      <h2 style="margin-top:0">Подать заявку</h2>
+      <form method="post" action="/v/{{ v.id }}/apply">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label class="f">Комментарий для методиста (необязательно)<textarea name="comment" maxlength="500" placeholder="Например: могу начать с 1 февраля"></textarea></label>
+        <p style="margin-top:12px"><button class="btn btn-gold" type="submit">Подать заявку</button></p>
+      </form>
+    {% elif user %}
+      <p class="muted">Заявки подают студенты. Вы вошли как {{ role_label|lower }}.</p>
+    {% else %}
+      <h2 style="margin-top:0">Подать заявку</h2>
+      <p class="muted">Войдите по почте вуза — пароль не нужен.</p>
+      <a class="btn btn-gold" href="/login">Войти и подать заявку</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

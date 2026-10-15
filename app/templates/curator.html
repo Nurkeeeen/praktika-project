@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Мои студенты{% endblock %}
+{% block content %}
+<h1>Мои студенты</h1>
+<p class="lead">Место практики и срок отчёта по каждому студенту. Просроченные отчёты подсвечены.</p>
+<div class="table-wrap"><table>
+  <tr><th>Студент</th><th>Группа</th><th>Место практики</th><th>Срок отчёта</th><th>Заявок в работе</th></tr>
+  {% for s in students %}
+  <tr class="{{ 'bad' if s.overdue }}">
+    <td>{{ s.full_name }}</td><td>{{ s.group_name }}</td>
+    <td>{% if s.vacancy %}{{ s.vacancy }}<div class="muted">{{ s.employer }}</div>{% else %}<span class="muted">не распределён</span>{% endif %}</td>
+    <td>{% if s.due_date %}{{ s.due_date[8:10] }}.{{ s.due_date[5:7] }}.{{ s.due_date[:4] }}{% if s.submitted_at %} · сдан{% elif s.overdue %} · <b>просрочен</b>{% endif %}{% else %}—{% endif %}</td>
+    <td class="num">{{ s.active }}</td>
+  </tr>
+  {% else %}<tr><td colspan="5" class="muted">За вами пока не закреплены студенты.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

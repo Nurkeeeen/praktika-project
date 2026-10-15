@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки{% endblock %}
+{% block content %}
+<div class="eyebrow">{{ me.group_name }} · {{ me.program }}</div>
+<h1 style="margin-top:6px">Мои заявки</h1>
+<div class="grid cols-2">
+  <div class="grid">
+    {% for a in apps %}
+    <article class="card app-card">
+      <div class="app-head">
+        <div><b>{{ a.vacancy }}</b><div class="muted">{{ a.employer }} · {{ a.city }}</div></div>
+        <span class="status {{ a.status }}">{{ a.status_label }}</span>
+      </div>
+      <ul class="timeline">
+        {% for h in a.history %}<li><span>{{ STATUS_LABELS[h.to_status] }}{% if h.changed_by.startswith('employer') %} — работодатель{% elif h.changed_by.startswith('methodist') or h.changed_by.startswith('admin') %} — карьерный центр{% endif %}{% if h.comment %}: {{ h.comment }}{% endif %}</span><time>{{ h.changed_at|dt }}</time></li>{% endfor %}
+      </ul>
+      {% if a.due_date %}<div class="muted">Отчёт о практике: до {{ a.due_date[8:10] }}.{{ a.due_date[5:7] }}.{{ a.due_date[:4] }}{% if a.report_submitted %} — сдан{% endif %}</div>{% endif %}
+      {% if a.status in ('submitted', 'forwarded', 'interview') %}
+      <form method="post" action="/applications/{{ a.id }}/withdraw" onsubmit="return confirm('Отозвать заявку?')">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-bad btn-sm" type="submit">Отозвать заявку</button></form>
+      {% endif %}
+    </article>
+    {% else %}
+    <div class="card empty">Заявок пока нет. <a href="/">Выберите место практики</a> и подайте первую.</div>
+    {% endfor %}
+  </div>
+  <aside class="grid" style="align-content:start">
+    <div class="card">
+      <h2 style="margin-top:0">Подходят по навыкам</h2>
+      <p class="muted">Совпадение ваших навыков с требованиями: {{ me.skills.replace(';', ', ') }}</p>
+      {% for v in matches %}
+        <p><a href="/v/{{ v.id }}">{{ v.title }}</a> <span class="muted">— {{ v.employer }}, {{ (v.match * 100)|round|int }} %</span></p>
+      {% else %}<p class="muted">Пока нет вакансий, где совпадает больше половины навыков.</p>{% endfor %}
+    </div>
+    <div class="card muted">Согласие на обработку данных дано {{ me.consent_at[8:10] }}.{{ me.consent_at[5:7] }}.{{ me.consent_at[:4] }}.</div>
+  </aside>
+</div>
+{% endblock %}

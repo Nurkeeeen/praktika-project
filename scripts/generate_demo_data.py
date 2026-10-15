@@ -73,6 +73,10 @@ def main() -> None:
         [4, "Куратор Демо Четвёртый", "curator4@example.org", "Кафедра Data Science"],
     ]
     write("curators.csv", ["id", "full_name", "email", "department"], curators)
+    write("staff.csv", ["id", "full_name", "email", "role"], [
+        [1, "Методист Демо", "methodist@example.org", "methodist"],
+        [2, "Администратор Демо", "admin@example.org", "admin"],
+    ])
 
     students = []
     for i in range(1, 41):
@@ -91,9 +95,10 @@ def main() -> None:
             ";".join(["kk", "ru"] + (["en"] if rnd.random() < 0.5 else [])),
             (1 if code == "ИС" else 3) + rnd.randint(0, 1),
             1,
+            "2026-09-01 09:00:00",
         ])
     write("students.csv", ["id", "full_name", "email", "phone", "group_name", "program", "course_year", "gpa",
-                           "skills", "languages", "curator_id", "consent_pd"], students)
+                           "skills", "languages", "curator_id", "consent_pd", "consent_at"], students)
 
     employers = []
     for i, (nm, ind, city) in enumerate(EMPLOYERS, start=1):

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ошибка {{ code }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <div class="eyebrow">Ошибка {{ code }}</div>
+  <h1 style="margin-top:6px">{{ {403: 'Нет доступа', 404: 'Страница не найдена', 429: 'Слишком много запросов'}.get(code, 'Что-то пошло не так') }}</h1>
+  <p class="lead">{{ message }}</p>
+  <a class="btn btn-ghost" href="/">На главную</a>
+</div>
+{% endblock %}

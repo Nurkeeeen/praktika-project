@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS students (
     languages     TEXT NOT NULL DEFAULT '',
     curator_id    BIGINT REFERENCES curators(id),
     consent_pd    BOOLEAN NOT NULL DEFAULT FALSE,
+    consent_at    TIMESTAMPTZ,
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -81,6 +82,47 @@ CREATE TABLE IF NOT EXISTS practice_reports (
     due_date        DATE NOT NULL,
     submitted_at    TIMESTAMPTZ,
     grade           SMALLINT CHECK (grade BETWEEN 0 AND 100)
+);
+
+CREATE TABLE IF NOT EXISTS staff (
+    id         BIGSERIAL PRIMARY KEY,
+    full_name  TEXT NOT NULL,
+    email      TEXT NOT NULL UNIQUE,
+    role       TEXT NOT NULL CHECK (role IN ('methodist', 'admin'))
+);
+
+CREATE TABLE IF NOT EXISTS login_tokens (
+    id          BIGSERIAL PRIMARY KEY,
+    token_hash  TEXT NOT NULL UNIQUE,
+    email       TEXT NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expires_at  TIMESTAMPTZ NOT NULL,
+    used_at     TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS employer_links (
+    id          BIGSERIAL PRIMARY KEY,
+    token_hash  TEXT NOT NULL UNIQUE,
+    vacancy_id  BIGINT NOT NULL REFERENCES vacancies(id),
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expires_at  TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+    id              BIGSERIAL PRIMARY KEY,
+    recipient       TEXT NOT NULL,
+    subject         TEXT NOT NULL,
+    body            TEXT NOT NULL,
+    application_id  BIGINT REFERENCES applications(id),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS security_log (
+    id          BIGSERIAL PRIMARY KEY,
+    event       TEXT NOT NULL,
+    email       TEXT,
+    detail      TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE INDEX IF NOT EXISTS idx_vacancies_status ON vacancies(status, deadline);

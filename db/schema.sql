@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS students (
     languages     TEXT NOT NULL DEFAULT '',     -- kk;ru;en
     curator_id    INTEGER REFERENCES curators(id),
     consent_pd    INTEGER NOT NULL DEFAULT 0 CHECK (consent_pd IN (0, 1)),  -- согласие на обработку ПДн
+    consent_at    TEXT,                                                    -- когда дано согласие (NFR-10)
     created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -90,6 +91,52 @@ CREATE TABLE IF NOT EXISTS practice_reports (
     due_date        TEXT NOT NULL,
     submitted_at    TEXT,
     grade           INTEGER CHECK (grade BETWEEN 0 AND 100)
+);
+
+-- Сотрудники карьерного центра с доступом к системе (ADR-004)
+CREATE TABLE IF NOT EXISTS staff (
+    id         INTEGER PRIMARY KEY,
+    full_name  TEXT NOT NULL,
+    email      TEXT NOT NULL UNIQUE,
+    role       TEXT NOT NULL CHECK (role IN ('methodist', 'admin'))
+);
+
+-- Одноразовые ссылки входа: храним только хэш токена (угроза S «перехват ссылки»)
+CREATE TABLE IF NOT EXISTS login_tokens (
+    id          INTEGER PRIMARY KEY,
+    token_hash  TEXT NOT NULL UNIQUE,
+    email       TEXT NOT NULL,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    expires_at  TEXT NOT NULL,
+    used_at     TEXT
+);
+
+-- Ссылки работодателя на отбор по одной вакансии (S09): токен 128 бит, срок 30 дней
+CREATE TABLE IF NOT EXISTS employer_links (
+    id          INTEGER PRIMARY KEY,
+    token_hash  TEXT NOT NULL UNIQUE,
+    vacancy_id  INTEGER NOT NULL REFERENCES vacancies(id),
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    expires_at  TEXT NOT NULL
+);
+
+-- Исходящие письма (S08, S10). Пока почта вуза не подключена (D8), письма видны методисту в разделе «Письма»
+CREATE TABLE IF NOT EXISTS notifications (
+    id              INTEGER PRIMARY KEY,
+    recipient       TEXT NOT NULL,
+    subject         TEXT NOT NULL,
+    body            TEXT NOT NULL,
+    application_id  INTEGER REFERENCES applications(id),
+    created_at      TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Журнал безопасности: входы, выходы, отказы в доступе (угроза R «нет журнала входов»)
+CREATE TABLE IF NOT EXISTS security_log (
+    id          INTEGER PRIMARY KEY,
+    event       TEXT NOT NULL,
+    email       TEXT,
+    detail      TEXT,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_vacancies_status ON vacancies(status, deadline);

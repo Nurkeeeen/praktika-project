@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Проверьте почту{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <h1>Проверьте почту</h1>
+  <p class="lead">Если адрес <b>{{ email }}</b> есть в системе, на него отправлена ссылка для входа. Она действует 15 минут.</p>
+  {% if demo_link %}
+  <div class="demo-box">Демо-режим: почта вуза ещё не подключена, поэтому письмо показано здесь.<br>
+    <a href="{{ demo_link }}">Войти по ссылке из письма →</a></div>
+  {% endif %}
+  <a href="/login">Ввести другой адрес</a>
+</div>
+{% endblock %}

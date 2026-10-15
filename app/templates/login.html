@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="grid cols-2">
+  <div class="card">
+    <h1>Вход по почте вуза</h1>
+    <p class="lead">Пароль не нужен: пришлём одноразовую ссылку. Она действует 15 минут и работает один раз.</p>
+    <form method="post" action="/login">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="f">Рабочая или студенческая почта<input type="email" name="email" required autocomplete="email" placeholder="name@university.kz"></label>
+      <p style="margin-top:14px"><button class="btn btn-gold" type="submit">Получить ссылку для входа</button></p>
+    </form>
+  </div>
+  {% if demo_accounts %}
+  <div class="card">
+    <div class="eyebrow">Демо-учётные записи</div>
+    <h2 style="margin-top:8px">Посмотреть систему разными глазами</h2>
+    <p class="muted">Введите адрес слева. Работодатель входит без учётной записи — по ссылке из письма, которую отправляет методист.</p>
+    <table>
+      {% for a in demo_accounts %}<tr><td>{{ a.role }}</td><td><code>{{ a.email }}</code></td></tr>{% endfor %}
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

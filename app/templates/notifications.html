@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if note %}<p class="lead">{{ note }}</p>{% endif %}
+{% for n in items %}
+  <div class="mail"><b>{{ n.subject }}</b><span class="muted">{{ n.recipient }} · {{ n.created_at|dt }}</span><div>{{ n.body }}</div></div>
+{% else %}
+  <div class="card empty">Писем пока нет.</div>
+{% endfor %}
+{% endblock %}

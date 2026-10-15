@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Кандидаты: {{ v.title }}{% endblock %}
+{% block content %}
+<div class="eyebrow">Для работодателя · ссылка действует 30 дней</div>
+<h1 style="margin-top:6px">Кандидаты на «{{ v.title }}»</h1>
+<p class="lead">{{ v.employer }}. Отметьте итог отбора — карьерный центр и студент сразу увидят ответ. Регистрация не нужна.</p>
+<div class="table-wrap"><table>
+  <tr><th>Кандидат</th><th>Программа</th><th>Навыки и языки</th><th>Статус</th><th>Решение</th></tr>
+  {% for c in candidates %}
+  <tr><td>{{ c.student }}<div class="muted">{{ c.group_name }}</div></td><td>{{ c.program }}</td>
+    <td>{{ c.skills.replace(';', ', ') }}<div class="muted">{{ c.languages.replace(';', ', ') }}</div></td>
+    <td><span class="status {{ c.status }}">{{ c.status_label }}</span></td>
+    <td>{% if c.status in ('forwarded', 'interview') %}
+      <form method="post" action="/hr/{{ token }}/{{ c.id }}" style="display:flex;gap:6px;flex-wrap:wrap">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        {% if c.status == 'forwarded' %}<button class="btn btn-ghost btn-sm" name="status" value="interview">Собеседование</button>{% endif %}
+        {% if c.status == 'interview' %}<button class="btn btn-gold btn-sm" name="status" value="accepted">Принять</button>{% endif %}
+        <button class="btn btn-bad btn-sm" name="status" value="rejected">Отказ</button>
+      </form>{% else %}<span class="muted">решение принято</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">Кандидатов пока нет.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

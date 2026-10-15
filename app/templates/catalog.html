@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Места практики{% endblock %}
+{% block content %}
+<div class="eyebrow">Каталог для студентов</div>
+<h1>Открытые места практики и стажировки</h1>
+<p class="lead">Выберите место и подайте заявку из карточки — статус будет виден в разделе «Мои заявки», а письма придут при каждом изменении.</p>
+<form class="filters" method="get" action="/">
+  <input type="search" name="q" value="{{ f.q }}" placeholder="Навык, позиция или компания" aria-label="Поиск">
+  <select name="city" aria-label="Город"><option value="">Все города</option>
+    {% for c in cities %}<option {{ 'selected' if f.city == c }}>{{ c }}</option>{% endfor %}</select>
+  <select name="work_format" aria-label="Формат"><option value="">Любой формат</option>
+    {% for k, v in FORMATS.items() %}<option value="{{ k }}" {{ 'selected' if f.work_format == k }}>{{ v }}</option>{% endfor %}</select>
+  <button class="btn btn-sky" type="submit">Найти</button>
+  {% if f.q or f.city or f.work_format %}<a class="btn btn-ghost" href="/">Сбросить</a>{% endif %}
+</form>
+{% if vacancies %}
+<div class="grid cols-3">
+  {% for v in vacancies %}
+  <article class="card vac">
+    <div class="meta"><span>{{ 'работа' if v.kind == 'job' else 'практика' }}</span><span>{{ v.city }} · {{ FORMATS[v.work_format] }}</span></div>
+    <h3><a href="/v/{{ v.id }}">{{ v.title }}</a></h3>
+    <div class="muted">{{ v.employer }}</div>
+    <div class="skills">{% for s in v.skills_required.split(';') if s %}<span>{{ s }}</span>{% endfor %}</div>
+    <div class="foot"><span>до {{ v.deadline[8:10] }}.{{ v.deadline[5:7] }} · мест: {{ v.slots }}</span><a href="/v/{{ v.id }}">Подробнее →</a></div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">По этим условиям открытых мест нет. Попробуйте другой город или сбросьте фильтры.</div>
+{% endif %}
+{% endblock %}

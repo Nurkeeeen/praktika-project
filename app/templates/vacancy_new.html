@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Новая вакансия{% endblock %}
+{% block content %}
+<div class="card" style="max-width:820px">
+  <h1>Новая вакансия партнёра</h1>
+  <p class="lead">После публикации вакансия сразу видна студентам в каталоге.</p>
+  <form method="post" action="/methodist/vacancies/new">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="form-grid">
+      <label class="f">Работодатель<select name="employer_id" required>{% for e in employers %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}</select></label>
+      <label class="f">Позиция<input name="title" required minlength="3" placeholder="Стажёр-аналитик данных"></label>
+      <label class="f">Тип<select name="kind"><option value="internship">Практика</option><option value="job">Работа</option></select></label>
+      <label class="f">Формат<select name="work_format">{% for k, v in FORMATS.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+      <label class="f">Город<input name="city" required placeholder="Алматы"></label>
+      <label class="f">Мест<input name="slots" type="number" min="1" value="1"></label>
+      <label class="f">Навыки через «;»<input name="skills_required" placeholder="SQL;Excel;Power BI"></label>
+      <label class="f">Приём заявок до<input name="deadline" type="date" required></label>
+      <label class="f">Оплата от, ₸<input name="salary_from" type="number" min="0"></label>
+      <label class="f">Оплата до, ₸<input name="salary_to" type="number" min="0"></label>
+    </div>
+    <p style="margin-top:16px"><button class="btn btn-gold" type="submit">Опубликовать</button></p>
+  </form>
+</div>
+{% endblock %}

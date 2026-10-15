@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Практика{% endblock %} · карьерный центр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="demo">Демо-стенд: данные вымышлены, письма не уходят на почту, а показываются в системе.</div>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/"><i aria-hidden="true"></i>Практика</a>
+      <nav class="main" aria-label="Разделы">
+        <a href="/" class="{{ 'on' if request.url.path == '/' }}">Места практики</a>
+        {% if user and user.role == 'student' %}
+          <a href="/my" class="{{ 'on' if request.url.path == '/my' }}">Мои заявки</a>
+          <a href="/my/notifications" class="{{ 'on' if 'notifications' in request.url.path }}">Уведомления</a>
+        {% elif user and user.role in ('methodist', 'admin') %}
+          <a href="/methodist" class="{{ 'on' if request.url.path == '/methodist' }}">Очередь</a>
+          <a href="/methodist/vacancies/new" class="{{ 'on' if 'vacancies/new' in request.url.path }}">Новая вакансия</a>
+          <a href="/methodist/import" class="{{ 'on' if 'import' in request.url.path }}">Импорт Excel</a>
+          <a href="/methodist/outbox" class="{{ 'on' if 'outbox' in request.url.path }}">Письма</a>
+          <a href="/methodist/stats" class="{{ 'on' if 'stats' in request.url.path }}">Сводка</a>
+        {% elif user and user.role == 'curator' %}
+          <a href="/curator" class="{{ 'on' if request.url.path == '/curator' }}">Мои студенты</a>
+        {% endif %}
+      </nav>
+      <span class="spacer"></span>
+      {% if user %}
+        <div class="who"><b>{{ user.name }}</b>{{ role_label }}</div>
+        <form class="inline" method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="btn btn-ghost btn-sm" type="submit">Выйти</button></form>
+      {% else %}
+        <a class="btn btn-gold btn-sm" href="/login">Войти</a>
+      {% endif %}
+    </div>
+  </header>
+  <main class="wrap">
+    {% for m in flash %}<div class="flash {{ m.kind }}" role="status">{{ m.text }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

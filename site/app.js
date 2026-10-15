@@ -406,7 +406,7 @@
       "Pre-mortem «проект провалился — почему?» дал 24 риска. У каждого есть персональный владелец, наблюдаемый триггер с порогом или датой, стратегия и план реагирования. Ключевой компонент разобран по STRIDE в формате OWASP Threat Dragon, репозиторий проверен gitleaks, Trivy и по базе OSV.") +
       tiles([
         { label: "Рисков в RAID-логе", value: K.risks.length, hint: `в красной зоне: ${K.risks.filter((r) => sc(r) >= 15).length}` },
-        { label: "Угроз STRIDE", value: K.threats.length, hint: `открытых High: ${high} — почти все из-за отсутствия входа в прототипе` },
+        { label: "Угроз STRIDE", value: K.threats.length, hint: `закрыто: ${K.threats.filter((t) => t.status === "Mitigated").length}, открытых High: ${high}` },
         { label: "gitleaks: секретов", value: K.scans.gitleaks, hint: "вся история git" },
         { label: "Уязвимые библиотеки", value: Object.keys(K.scans.osv).length, hint: osv ? `${osv} → обновлено` : "не найдено" },
       ]) +
@@ -526,7 +526,9 @@
 cd praktika-project
 pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --port 8000</code></pre>
-          <p>Затем откройте <code>http://127.0.0.1:8000</code> — интерактивная документация API.</p></div>
+          <p>Затем откройте <code>http://127.0.0.1:8000</code> — рабочий сайт системы. Войдите как
+          <code>student001@example.org</code>, <code>methodist@example.org</code> или <code>curator1@example.org</code>:
+          пароль не нужен, ссылка входа появится на экране. Документация API — <code>/docs</code>.</p></div>
         <div class="card"><h3 class="sub" style="margin-top:0">В браузере через GitHub Codespaces</h3>
           <p>В репозитории: <b>Code → Codespaces → Create codespace on main</b>. После установки:</p>
           <pre><code>uvicorn app.main:app --host 0.0.0.0 --port 8000</code></pre>

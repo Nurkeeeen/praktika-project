@@ -389,7 +389,7 @@
                 "text": "Вход по\nодноразовой ссылке"
               },
               "body": {
-                "stroke": "red",
+                "stroke": "#333333",
                 "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
@@ -489,7 +489,7 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "High",
                   "title": "Перехват или повторное использование ссылки входа",
                   "type": "Spoofing",
@@ -501,7 +501,7 @@
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "Medium",
                   "title": "Массовые запросы ссылок входа",
                   "type": "Denial of service",
@@ -513,7 +513,7 @@
                   "score": ""
                 }
               ],
-              "hasOpenThreats": true
+              "hasOpenThreats": false
             }
           },
           {
@@ -530,7 +530,7 @@
                 "text": "API заявок\nи статусов"
               },
               "body": {
-                "stroke": "red",
+                "stroke": "#333333",
                 "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
@@ -630,43 +630,43 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "High",
                   "title": "Заявка от имени другого студента",
                   "type": "Spoofing",
                   "description": "В прототипе student_id передаётся в теле запроса POST /applications — можно подать заявку за любого.",
-                  "mitigation": "student_id берётся только из сессии; поле в запросе игнорируется (задача T01).",
+                  "mitigation": "Сделано (ADR-004): student_id берётся только из сессии, поле в запросе игнорируется; тест в CI.",
                   "modelType": "STRIDE",
                   "id": "659c1df2-fb77-57a3-8908-332a83dd21a0",
                   "number": 3,
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "High",
                   "title": "Изменение чужой заявки (IDOR)",
                   "type": "Tampering",
                   "description": "PATCH /applications/{id}/status в прототипе доступен без входа — любой может сменить статус.",
-                  "mitigation": "Проверка роли и принадлежности заявки на каждом запросе, тесты «чужая роль → 403».",
+                  "mitigation": "Сделано: проверка роли и принадлежности заявки на каждом запросе, тесты «чужая роль → 403» (NFR-06).",
                   "modelType": "STRIDE",
                   "id": "235693f6-911a-5cbc-af7a-82f05c827450",
                   "number": 4,
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "High",
                   "title": "Подпись действия чужим именем",
                   "type": "Repudiation",
                   "description": "Поле changed_by приходит из запроса, поэтому журнал статусов можно заполнить от имени методиста.",
-                  "mitigation": "changed_by берётся из сессии; клиент его не передаёт (задача T01).",
+                  "mitigation": "Сделано: changed_by берётся из сессии, клиент его не передаёт; тест в CI.",
                   "modelType": "STRIDE",
                   "id": "4939df88-886d-572d-b5aa-557f147ff3f3",
                   "number": 5,
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "High",
                   "title": "Список студентов с телефонами без входа",
                   "type": "Information disclosure",
@@ -678,7 +678,7 @@
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "High",
                   "title": "Студент вызывает функции методиста",
                   "type": "Elevation of privilege",
@@ -702,7 +702,7 @@
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "Medium",
                   "title": "Формулы в выгрузке Excel",
                   "type": "Tampering",
@@ -714,19 +714,19 @@
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "Medium",
                   "title": "Поток заявок от одного пользователя",
                   "type": "Denial of service",
                   "description": "Скрипт подаёт сотни заявок и забивает очередь методиста.",
-                  "mitigation": "Ограничение: 10 заявок в сутки на студента, уникальность пары студент–вакансия уже есть.",
+                  "mitigation": "Сделано: не больше 10 заявок в сутки на студента, уникальность пары студент–вакансия.",
                   "modelType": "STRIDE",
                   "id": "01dfc5d4-5b79-56fa-8a48-5295e45f7e5e",
                   "number": 10,
                   "score": ""
                 }
               ],
-              "hasOpenThreats": true
+              "hasOpenThreats": false
             }
           },
           {
@@ -1010,12 +1010,12 @@
                   "score": ""
                 },
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "Low",
                   "title": "Нет журнала входов",
                   "type": "Repudiation",
                   "description": "Невозможно доказать, кто и когда входил в систему при разборе инцидента.",
-                  "mitigation": "Писать события входа и выхода (без токенов) в журнал безопасности.",
+                  "mitigation": "Сделано: входы, выходы, неверные ссылки и отказы в доступе пишутся в security_log (без токенов).",
                   "modelType": "STRIDE",
                   "id": "eab8c7fb-9440-5aa0-8da8-008a02b57576",
                   "number": 16,
@@ -1364,7 +1364,7 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "red",
+                "stroke": "#333333",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1410,14 +1410,14 @@
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": true,
+              "hasOpenThreats": false,
               "isBidirectional": false,
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "HTTPS",
               "threats": [
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "Medium",
                   "title": "Подбор ссылки работодателя",
                   "type": "Spoofing",
@@ -1712,7 +1712,7 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "red",
+                "stroke": "#333333",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1758,14 +1758,14 @@
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": true,
+              "hasOpenThreats": false,
               "isBidirectional": false,
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "SMTP + TLS",
               "threats": [
                 {
-                  "status": "Open",
+                  "status": "Mitigated",
                   "severity": "Medium",
                   "title": "Лишние ПДн в письмах",
                   "type": "Information disclosure",

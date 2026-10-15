@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Импорт и выгрузка Excel{% endblock %}
+{% block content %}
+<h1>Импорт и выгрузка Excel</h1>
+<div class="grid cols-2">
+  <div class="card">
+    <h2 style="margin-top:0">Импорт текущей таблицы заявок</h2>
+    <p class="muted">Колонки: {{ columns|join(', ') }}. Корректные строки загружаются, по ошибочным — отчёт с номерами строк. Без согласия на ПДн строка не загружается.</p>
+    <p><a href="/methodist/import/template.xlsx">Скачать шаблон .xlsx</a></p>
+    <form method="post" action="/methodist/import" enctype="multipart/form-data">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="file" name="file" accept=".xlsx" required style="padding-top:8px;width:100%">
+      <p style="margin-top:12px"><button class="btn btn-gold" type="submit">Импортировать</button></p>
+    </form>
+    {% if result %}
+      <div class="flash {{ 'error' if result.total_errors else '' }}">Загружено строк: {{ result.imported }}; с ошибками: {{ result.total_errors }}.</div>
+      {% if result.errors %}<div class="table-wrap"><table><tr><th>Строка</th><th>Ошибка</th></tr>
+        {% for n, e in result.errors %}<tr><td class="num">{{ n }}</td><td>{{ e }}</td></tr>{% endfor %}</table></div>{% endif %}
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Выгрузка для приказа о практике</h2>
+    <p class="muted">Все принятые на практику: ФИО, группа, организация, позиция, срок отчёта, куратор. Значения, похожие на формулы, экранируются.</p>
+    <a class="btn btn-sky" href="/methodist/export.xlsx">Скачать .xlsx</a>
+  </div>
+</div>
+{% endblock %}

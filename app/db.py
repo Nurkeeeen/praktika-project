@@ -13,7 +13,7 @@ SEED_DIR = ROOT / "db" / "seed"
 DEFAULT_DB = ROOT / "data" / "praktika.db"
 
 # Порядок важен из-за внешних ключей
-SEED_TABLES = ["curators", "students", "employers", "vacancies", "applications",
+SEED_TABLES = ["curators", "staff", "students", "employers", "vacancies", "applications",
                "application_status_history", "practice_reports"]
 
 
@@ -29,6 +29,10 @@ def connect(path: Path | str | None = None) -> sqlite3.Connection:
 
 
 def init_schema(conn: sqlite3.Connection) -> None:
+    """Создаёт недостающие таблицы и колонки; безопасно вызывать на существующей базе."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(students)")}
+    if cols and "consent_at" not in cols:  # база, созданная до ADR-004
+        conn.execute("ALTER TABLE students ADD COLUMN consent_at TEXT")
     conn.executescript(SCHEMA.read_text(encoding="utf-8"))
 
 

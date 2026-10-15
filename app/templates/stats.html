@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Сводка{% endblock %}
+{% block content %}
+<h1>Сводка для руководителя центра</h1>
+<div class="tiles">
+  <div class="tile"><b>{{ stats.applications }}</b><span>заявок всего</span></div>
+  <div class="tile"><b>{{ (stats.tracked_share * 100)|round|int if stats.tracked_share is not none else '—' }} %</b><span>с прослеживаемым статусом</span></div>
+  <div class="tile"><b>{{ stats.open_vacancies }}</b><span>открытых мест</span></div>
+  <div class="tile"><b>{{ stats.overdue_reports }}</b><span>просроченных отчётов</span></div>
+</div>
+<div class="grid cols-2">
+  <div>
+    <h2 style="margin-top:0">Заявки по статусам</h2>
+    <div class="table-wrap"><table>
+      {% for k, label in STATUS_LABELS.items() %}<tr><td><span class="status {{ k }}">{{ label }}</span></td><td class="num">{{ stats.by_status.get(k, 0) }}</td></tr>{% endfor %}
+    </table></div>
+    <h2>Просроченные отчёты</h2>
+    <div class="table-wrap"><table><tr><th>Студент</th><th>Место</th><th>Срок</th><th>Куратор</th></tr>
+      {% for r in overdue %}<tr class="bad"><td>{{ r.student }}</td><td>{{ r.vacancy }}</td><td>{{ r.due_date[8:10] }}.{{ r.due_date[5:7] }}</td><td>{{ r.curator }}</td></tr>
+      {% else %}<tr><td colspan="4" class="muted">Просрочек нет.</td></tr>{% endfor %}</table></div>
+  </div>
+  <div>
+    <h2 style="margin-top:0">Журнал безопасности</h2>
+    <div class="table-wrap"><table><tr><th>Событие</th><th>Кто</th><th>Когда</th></tr>
+      {% for e in log %}<tr><td>{{ e.event }}{% if e.detail %}<div class="muted">{{ e.detail }}</div>{% endif %}</td><td>{{ e.email or '—' }}</td><td class="muted">{{ e.created_at|dt }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">Событий пока нет.</td></tr>{% endfor %}</table></div>
+  </div>
+</div>
+{% endblock %}
