@@ -1,0 +1,17 @@
+# ЗС 11: мониторинг доступности (SLA 99,0 %, ЛЗ 8) — Uptime Kuma, открытый self-hosted сервис.
+# Запуск: docker compose -f monitoring/docker-compose.yml up -d  →  http://127.0.0.1:3001
+# Мониторы и оповещения настраиваются по monitoring/README.md.
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16
+    container_name: praktika-uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # проверка приложения, запущенного на этом же компьютере
+
+volumes:
+  uptime-kuma-data:

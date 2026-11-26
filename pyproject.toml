@@ -7,6 +7,7 @@ requires-python = ">=3.11"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = ["e2e: сквозные тесты в браузере (Playwright)"]
 
 [tool.ruff]
 line-length = 120

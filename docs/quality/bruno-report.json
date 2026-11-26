@@ -1,0 +1,406 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "01-health.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:8000/health",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Thu, 26 Nov 2026 12:06:27 GMT",
+            "server": "uvicorn",
+            "content-length": "15",
+            "content-type": "application/json"
+          },
+          "data": {
+            "status": "ok"
+          },
+          "url": "http://127.0.0.1/health",
+          "responseTime": 26
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "YR5zmcctCLWoUbyy3bdhu",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          },
+          {
+            "uid": "5jLfeasRGez6dfH8unHCo",
+            "lhsExpr": "res.body.status",
+            "rhsExpr": "eq ok",
+            "rhsOperand": "ok",
+            "operator": "eq",
+            "status": "pass"
+          },
+          {
+            "uid": "BBA6hE9gPz24UU5CFISuf",
+            "lhsExpr": "res.responseTime",
+            "rhsExpr": "lt 800",
+            "rhsOperand": "800",
+            "operator": "lt",
+            "status": "pass"
+          }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.0729076,
+        "name": "Сервис жив (дымовой тест релиза)",
+        "path": "01-health",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02-vacancies-public.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:8000/vacancies",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Thu, 26 Nov 2026 12:06:27 GMT",
+            "server": "uvicorn",
+            "content-length": "2312",
+            "content-type": "application/json"
+          },
+          "data": [
+            {
+              "id": 18,
+              "employer_id": 3,
+              "title": "Junior Java-разработчик",
+              "kind": "job",
+              "city": "Астана",
+              "work_format": "hybrid",
+              "skills_required": "Java;SQL;Git",
+              "slots": 4,
+              "salary_from": 250000,
+              "salary_to": 500000,
+              "deadline": "2026-11-26",
+              "status": "open",
+              "source": "partner",
+              "source_url": null,
+              "created_at": "2026-10-15 12:04:35",
+              "employer": "ТОО «Демо Телеком» (демо)"
+            },
+            {
+              "id": 24,
+              "employer_id": 8,
+              "title": "Junior .NET-разработчик",
+              "kind": "job",
+              "city": "Шымкент",
+              "work_format": "office",
+              "skills_required": "C#;SQL;Git",
+              "slots": 1,
+              "salary_from": 300000,
+              "salary_to": 400000,
+              "deadline": "2026-12-04",
+              "status": "open",
+              "source": "partner",
+              "source_url": null,
+              "created_at": "2026-10-15 12:04:35",
+              "employer": "ТОО «Демо Агро» (демо)"
+            },
+            {
+              "id": 23,
+              "employer_id": 2,
+              "title": "Стажёр бизнес-аналитик",
+              "kind": "internship",
+              "city": "Алматы",
+              "work_format": "hybrid",
+              "skills_required": "Excel;SQL;Jira;Agile/Scrum",
+              "slots": 2,
+              "salary_from": null,
+              "salary_to": null,
+              "deadline": "2026-12-05",
+              "status": "open",
+              "source": "partner",
+              "source_url": null,
+              "created_at": "2026-10-15 12:04:35",
+              "employer": "АО «Демо Банк» (демо)"
+            },
+            {
+              "id": 19,
+              "employer_id": 8,
+              "title": "Стажёр DevOps",
+              "kind": "internship",
+              "city": "Шымкент",
+              "work_format": "remote",
+              "skills_required": "Linux;Docker;Git",
+              "slots": 2,
+              "salary_from": null,
+              "salary_to": null,
+              "deadline": "2026-12-06",
+              "status": "open",
+              "source": "partner",
+              "source_url": null,
+              "created_at": "2026-10-15 12:04:35",
+              "employer": "ТОО «Демо Агро» (демо)"
+            },
+            {
+              "id": 8,
+              "employer_id": 7,
+              "title": "Junior Data Scientist",
+              "kind": "job",
+              "city": "Алматы",
+              "work_format": "office",
+              "skills_required": "Python;Pandas;SQL;английский B1",
+              "slots": 4,
+              "salary_from": 300000,
+              "salary_to": 400000,
+              "deadline": "2026-12-09",
+              "status": "open",
+              "source": "partner",
+              "source_url": null,
+              "created_at": "2026-10-15 12:04:35",
+              "employer": "ТОО «Демо Аналитика» (демо)"
+            },
+            {
+              "id": 1,
+              "employer_id": 7,
+              "title": "Стажёр DevOps",
+              "kind": "internship",
+              "city": "Алматы",
+              "work_format": "hybrid",
+              "skills_required": "Linux;Docker;Git",
+              "slots": 1,
+              "salary_from": null,
+              "salary_to": null,
+              "deadline": "2026-12-11",
+              "status": "open",
+              "source": "partner",
+              "source_url": null,
+              "created_at": "2026-10-15 12:04:35",
+              "employer": "ТОО «Демо Аналитика» (демо)"
+            }
+          ],
+          "url": "http://127.0.0.1/vacancies",
+          "responseTime": 4
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "bF_4cayJVi0GhNq9IF5n0",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          },
+          {
+            "uid": "J91E15heDEth_1mRqb_fh",
+            "lhsExpr": "res.body.length",
+            "rhsExpr": "gt 0",
+            "rhsOperand": "0",
+            "operator": "gt",
+            "status": "pass"
+          },
+          {
+            "uid": "awaCkhov5yZfg1TQ9kVnF",
+            "lhsExpr": "res.responseTime",
+            "rhsExpr": "lt 800",
+            "rhsOperand": "800",
+            "operator": "lt",
+            "status": "pass"
+          }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.006386,
+        "name": "Каталог вакансий открыт без входа",
+        "path": "02-vacancies-public",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03-students-need-login.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://127.0.0.1:8000/students",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "date": "Thu, 26 Nov 2026 12:06:27 GMT",
+            "server": "uvicorn",
+            "content-length": "52",
+            "content-type": "application/json",
+            "vary": "Cookie"
+          },
+          "data": {
+            "detail": "Нужно войти в систему"
+          },
+          "url": "http://127.0.0.1/students",
+          "responseTime": 3
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "UnWs7A9kPM-HVPhjrnOel",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 401",
+            "rhsOperand": "401",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.0065256,
+        "name": "Список студентов без входа — 401 (NFR-06)",
+        "path": "03-students-need-login",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04-status-change-need-login.bru"
+        },
+        "request": {
+          "method": "PATCH",
+          "url": "http://127.0.0.1:8000/applications/1/status",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "data": "{\"status\": \"accepted\"}"
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "date": "Thu, 26 Nov 2026 12:06:27 GMT",
+            "server": "uvicorn",
+            "content-length": "52",
+            "content-type": "application/json",
+            "vary": "Cookie"
+          },
+          "data": {
+            "detail": "Нужно войти в систему"
+          },
+          "url": "http://127.0.0.1/applications/1/status",
+          "responseTime": 4
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "zCwTmv3VHIvXMr42IjqDj",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 401",
+            "rhsOperand": "401",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.0071575,
+        "name": "Смена статуса без входа — 401, а не 422 (ЛЗ 7)",
+        "path": "04-status-change-need-login",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05-login-request.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://127.0.0.1:8000/auth/request",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "data": "{\"email\": \"nobody@example.org\"}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Thu, 26 Nov 2026 12:06:27 GMT",
+            "server": "uvicorn",
+            "content-length": "130",
+            "content-type": "application/json"
+          },
+          "data": {
+            "message": "Если адрес есть в системе, ссылка для входа отправлена на почту."
+          },
+          "url": "http://127.0.0.1/auth/request",
+          "responseTime": 9
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "M4uMJBCLSR7HtrdNYdBnT",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          },
+          {
+            "uid": "CUW1YcDytjFThB9O9Y9nn",
+            "lhsExpr": "res.body.demo_link",
+            "rhsExpr": "isUndefined",
+            "rhsOperand": "",
+            "operator": "isUndefined",
+            "status": "pass"
+          }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.0113678,
+        "name": "Запрос ссылки входа для неизвестного адреса — тот же ответ",
+        "path": "05-login-request",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 5,
+      "passedRequests": 5,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "totalAssertions": 10,
+      "passedAssertions": 10,
+      "failedAssertions": 0,
+      "totalTests": 0,
+      "passedTests": 0,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

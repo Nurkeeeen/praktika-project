@@ -1,0 +1,20 @@
+meta {
+  name: Запрос ссылки входа для неизвестного адреса — тот же ответ
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/request
+  body: json
+  auth: none
+}
+
+body:json {
+  {"email": "nobody@example.org"}
+}
+
+assert {
+  res.status: eq 200
+  res.body.demo_link: isUndefined
+}

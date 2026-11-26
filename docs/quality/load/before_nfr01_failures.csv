@@ -1,0 +1,6 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,S1 каталог /,HTTPError('500 Server Error: Internal Server Error for url: S1 каталог /'),2,2026-11-26T11:57:38Z,2026-11-26T11:58:05Z
+GET,GET /vacancies,"ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None)",2,2026-11-26T11:57:36Z,2026-11-26T11:57:38Z
+GET,GET /login/{token},HTTPError('500 Server Error: Internal Server Error for url: GET /login/{token}'),7,2026-11-26T11:57:36Z,2026-11-26T11:57:39Z
+GET,GET /vacancies,HTTPError('500 Server Error: Internal Server Error for url: GET /vacancies'),2,2026-11-26T11:57:37Z,2026-11-26T11:57:38Z
+POST,POST /auth/request,HTTPError('500 Server Error: Internal Server Error for url: POST /auth/request'),37,2026-11-26T11:57:36Z,2026-11-26T11:57:40Z

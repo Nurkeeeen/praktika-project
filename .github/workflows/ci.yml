@@ -38,7 +38,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements-dev.txt
-      - name: Тесты
+      - name: Браузер для сквозных тестов (Playwright)
+        run: pip install "playwright>=1.50" && python -m playwright install --with-deps chromium
+      - name: Тесты (включая E2E в браузере и регрессию параллельных входов)
+        env:
+          PW_CHANNEL: ""
         run: pytest -q --junitxml=test-report.xml
       - name: Финмодель пересобирается без ошибок
         run: python finance/generate_xlsx.py

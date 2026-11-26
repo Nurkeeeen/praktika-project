@@ -1,4 +1,4 @@
-"""Заносит бэклог (ЗС 4) и меры снижения риска из RAID-лога (ЗС 7) в GitHub Issues.
+"""Заносит бэклог (ЗС 4), меры из RAID-лога (ЗС 7) и действия postmortem (ЗС 11) в GitHub Issues.
 
 Нужен GitHub CLI: https://cli.github.com, затем `gh auth login`.
 Запуск из корня репозитория:
@@ -20,6 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 DATA = yaml.safe_load((ROOT / "docs" / "requirements" / "stories.yaml").read_text(encoding="utf-8"))
 RAID = yaml.safe_load((ROOT / "docs" / "risk" / "raid.yaml").read_text(encoding="utf-8"))
+PM_ACTIONS = yaml.safe_load((ROOT / "docs" / "quality" / "postmortem-actions.yaml").read_text(encoding="utf-8"))
 OWNER = {"PM": "Бекмағанбет Әлібек", "BA": "Зият Нұркен"}
 RELEASE_LABEL = {"skeleton": "release:skeleton", "mvp": "release:mvp", "r2": "release:r2", "later": "release:later"}
 PRIORITY = {"skeleton": "priority:high", "mvp": "priority:high", "r2": "priority:medium", "later": "priority:low"}
@@ -27,7 +28,8 @@ LABELS = {
     "type:epic": "3E4B9E", "type:story": "1D76DB", "type:spike": "FBCA04", "type:change-request": "B60205",
     "priority:high": "B60205", "priority:medium": "D93F0B", "priority:low": "C2E0C6",
     "release:skeleton": "F76707", "release:mvp": "FAB005", "release:r2": "4DABF7", "release:later": "ADB5BD",
-    "зс-4": "EDEDED", "зс-7": "EDEDED", "type:task": "0E8A16", "risk": "B60205",
+    "зс-4": "EDEDED", "зс-7": "EDEDED", "зс-11": "EDEDED",
+    "postmortem": "5319E7", "type:task": "0E8A16", "risk": "B60205",
 }
 
 
@@ -92,6 +94,22 @@ def main() -> None:
             f"**Владелец:** {OWNER[m['owner']]} · **Срок:** {due}",
         ])
         gh("issue", "create", "--title", title, "--label", "type:task,risk,priority:high,зс-7", "--body", body, dry=dry)
+        print("создано:", title)
+
+    # Действия postmortem (ЗС 11): сделанные тоже заносим — и сразу закрываем, чтобы след остался в трекере
+    for a in PM_ACTIONS["actions"]:
+        due = ".".join(reversed(a["due"].split("-")))
+        title = f"[ЗС-11] {a['id']} {a['title']} (до {due})"
+        if title in have:
+            continue
+        body = "\n".join([
+            f"Действие postmortem «{PM_ACTIONS['incident']}» ({PM_ACTIONS['postmortem']}).", "",
+            f"**Готово, когда:** {a['done']}", "", f"**Владелец:** {OWNER[a['owner']]} · **Срок:** {due}",
+        ])
+        url = gh("issue", "create", "--title", title, "--label", "type:task,postmortem,priority:high,зс-11",
+                 "--body", body, dry=dry).strip()
+        if a["status"] == "done" and url:
+            gh("issue", "close", url, "--comment", "Сделано 26.11.2026", dry=dry)
         print("создано:", title)
 
 

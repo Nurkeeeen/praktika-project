@@ -1,0 +1,56 @@
+Count,Message,Traceback,Nodes
+37,Expecting value: line 1 column 1 (char 0),"  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\users.py"", line 166, in run
+    self.on_start()
+    ~~~~~~~~~~~~~^^
+  File ""C:\Users\User\Desktop\lab\praktika-project\load\locustfile.py"", line 27, in on_start
+    self.client.get(r.json()[""demo_link""], name=""GET /login/{token}"", headers=HTML)
+                    ~~~~~~^^
+  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\requests\models.py"", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+",local
+4,Expecting value: line 1 column 1 (char 0),"  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\users.py"", line 166, in run
+    self.on_start()
+    ~~~~~~~~~~~~~^^
+  File ""C:\Users\User\Desktop\lab\praktika-project\load\locustfile.py"", line 28, in on_start
+    self.vacancies = [v[""id""] for v in self.client.get(""/vacancies"", name=""GET /vacancies"").json()]
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\requests\models.py"", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+",local
+20,'demo_link',"  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\users.py"", line 166, in run
+    self.on_start()
+    ~~~~~~~~~~~~~^^
+  File ""C:\Users\User\Desktop\lab\praktika-project\load\locustfile.py"", line 27, in on_start
+    self.client.get(r.json()[""demo_link""], name=""GET /login/{token}"", headers=HTML)
+                    ~~~~~~~~^^^^^^^^^^^^^
+",local
+11,Cannot choose from an empty sequence,"  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\task.py"", line 363, in run
+    self.execute_next_task()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\task.py"", line 396, in execute_next_task
+    self.execute_task(self._task_queue.popleft())
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\task.py"", line 513, in execute_task
+    task(self.user)
+    ~~~~^^^^^^^^^^^
+  File ""C:\Users\User\Desktop\lab\praktika-project\load\locustfile.py"", line 45, in apply
+    with self.client.post(""/applications"", json={""vacancy_id"": random.choice(self.vacancies)},
+                                                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File ""C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\random.py"", line 351, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+",local
+15,Cannot choose from an empty sequence,"  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\task.py"", line 363, in run
+    self.execute_next_task()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\task.py"", line 396, in execute_next_task
+    self.execute_task(self._task_queue.popleft())
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\User\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\locust\user\task.py"", line 513, in execute_task
+    task(self.user)
+    ~~~~^^^^^^^^^^^
+  File ""C:\Users\User\Desktop\lab\praktika-project\load\locustfile.py"", line 36, in card
+    self.client.get(f""/v/{random.choice(self.vacancies)}"", headers=HTML, name=""карточка /v/{id}"")
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File ""C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\random.py"", line 351, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+",local

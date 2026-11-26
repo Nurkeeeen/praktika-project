@@ -1,0 +1,7 @@
+# Действия postmortem 26.11.2026 (ЗС 11) — превращаются в Issues скриптом scripts/create_issues.py
+incident: "Под нагрузкой вход и каталог отвечали ошибками: одно соединение SQLite на все потоки"
+postmortem: docs/quality/postmortem-2026-11-26.md
+actions:
+  - {id: P1, title: "Регрессионный тест параллельных входов в CI", owner: BA, due: "2026-11-26", status: done, done: "tests/test_concurrency.py входит в обязательную проверку test; без исправления падает"}
+  - {id: P2, title: "Нагрузочный тест NFR-01 в CI перед релизом", owner: BA, due: "2026-12-04", status: open, done: "Workflow на тег v* запускает scripts/run_load_test.py --time 30 и падает при p95 > 800 мс или ошибках"}
+  - {id: P3, title: "ADR о базе для пилота и пункт DoD про параллельную нагрузку", owner: PM, due: "2026-12-11", status: open, done: "ADR о PostgreSQL с пулом соединений при > 1 процессе uvicorn принят; в DoD есть пункт «код работы с БД проверен под параллельной нагрузкой»"}

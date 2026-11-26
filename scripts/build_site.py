@@ -43,6 +43,7 @@ LABS = [
     ("lz7", 7, "ЛЗ7_Риски_угрозы_соответствие.docx"),
     ("lz8", 8, "ЛЗ8_SoW_SLA_бюджет.docx"),
     ("lz10", 10, "ЛЗ10_CI_CD_DORA_релиз.docx"),
+    ("lz11", 11, "ЛЗ11_Качество_UAT_postmortem.docx"),
 ]
 BLIP = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
@@ -270,6 +271,32 @@ def summaries() -> dict:
             ["Автоматическое развёртывание после слияния: Pages, затем стенд", "≥ 1 развёртывания в неделю (High)"],
         ]}],
         "images": ["dora.png"],
+    }
+    q = ROOT / "docs" / "quality"
+    load = json.loads((q / "load" / "summary.json").read_text(encoding="utf-8"))
+    uat = yaml.safe_load((q / "uat.yaml").read_text(encoding="utf-8"))["scenarios"]
+    pm = yaml.safe_load((q / "postmortem-actions.yaml").read_text(encoding="utf-8"))
+    who = {"PM": "Бекмағанбет Әлібек", "BA": "Зият Нұркен"}
+    out["lz11"] = {
+        "eyebrow": "Неделя 11", "title": "Стратегия тестирования, UAT, postmortem и runbook",
+        "lead": "Открытые инструменты и реальные прогоны: pytest, Playwright в браузере, Bruno, Locust, Uptime Kuma в "
+                "Docker. Нагрузочный тест NFR-01 нашёл настоящий дефект — одно соединение SQLite на все потоки "
+                "сервера; он исправлен в тот же день и разобран в postmortem без поиска виноватых.",
+        "tiles": [
+            {"label": "Нагрузка NFR-01", "value": f"p95 {load['p95_ms']:.0f} мс",
+             "hint": f"{load['users']} польз., {load['requests']} запросов, ошибок {load['failures']}"},
+            {"label": "До исправления", "value": "3,06 % ошибок", "hint": "50 из 1 633 запросов"},
+            {"label": "Сценариев UAT", "value": str(len(uat)), "hint": "проводит другая команда"},
+            {"label": "Действий postmortem", "value": str(len(pm["actions"])),
+             "hint": f"сделано: {sum(a['status'] == 'done' for a in pm['actions'])}"},
+        ],
+        "tables": [
+            {"title": "Действия postmortem", "cols": ["ID", "Действие", "Владелец", "Срок"],
+             "rows": [[a["id"], a["title"], who[a["owner"]], ".".join(reversed(a["due"].split("-")))]
+                      for a in pm["actions"]]},
+            {"title": "Сценарии UAT", "cols": ["ID", "Роль", "Сценарий", "Ожидаемый результат"],
+             "rows": [[s["id"], s["role"], s["title"], s["expected"]] for s in uat]},
+        ],
     }
     return out
 

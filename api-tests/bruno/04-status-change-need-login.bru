@@ -1,0 +1,19 @@
+meta {
+  name: Смена статуса без входа — 401, а не 422 (ЛЗ 7)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/applications/1/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {"status": "accepted"}
+}
+
+assert {
+  res.status: eq 401
+}

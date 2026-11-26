@@ -1,0 +1,15 @@
+meta {
+  name: Список студентов без входа — 401 (NFR-06)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/students
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

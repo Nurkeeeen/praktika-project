@@ -18,7 +18,7 @@
 | 8 | SoW, SLA/SLO, бюджет и юнит-экономика | `docs/lz8-contract.md`, `docs/contract/`, `finance/budget_model.py` | ✅ (рубежный контроль — защита командой) |
 | 9 | Метрики потока за 2 спринта, протоколы ретро | `docs/sprints/` | ⬜ |
 | 10 | CI/CD-пайплайн, DORA-дашборд, чек-лист отката | `.github/workflows/`, `docs/lz10-delivery.md`, `docs/delivery/` | ✅ (защиту ветки включить владельцу) |
-| 11 | План тестирования, протокол UAT, postmortem, runbook | `docs/quality/` | ⬜ |
+| 11 | План тестирования, протокол UAT, postmortem, runbook | `docs/lz11-quality.md`, `docs/quality/` | ✅ (UAT — провести с другой командой) |
 | 12 | Карточка AI-функции, eval-набор, расчёт стоимости инференса | `docs/ai-feature/` | ⬜ |
 | 13 | Автоматизация PM-процесса + журнал проверки | `scripts/pm_assistant/` | ⬜ |
 | 14 | WSJF, дашборд руководителя, статус-отчёт | `docs/portfolio/` | ⬜ |

@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-26",
+  "users": 50,
+  "duration_s": 120,
+  "environment": "локальный ПК, uvicorn 1 процесс, SQLite, демо-база (40 студентов, 24 вакансии)",
+  "requests": 3053,
+  "failures": 0,
+  "rps": 25.7,
+  "p50_ms": 4.0,
+  "p95_ms": 9.0,
+  "p99_ms": 65.0,
+  "max_ms": 186.6584001109004,
+  "nfr01_limit_ms": 800,
+  "by_request": {
+    "GET /login/{token}": {
+      "requests": 40,
+      "failures": 0,
+      "p50_ms": 7.0,
+      "p95_ms": 120.0,
+      "max_ms": 128.45090008340776
+    },
+    "GET /vacancies": {
+      "requests": 40,
+      "failures": 0,
+      "p50_ms": 2.0,
+      "p95_ms": 3.0,
+      "max_ms": 4.079899983480573
+    },
+    "POST /auth/request": {
+      "requests": 40,
+      "failures": 0,
+      "p50_ms": 82.0,
+      "p95_ms": 180.0,
+      "max_ms": 186.6584001109004
+    },
+    "S1 каталог /": {
+      "requests": 1741,
+      "failures": 0,
+      "p50_ms": 4.0,
+      "p95_ms": 7.0,
+      "max_ms": 79.57170018926263
+    },
+    "S2 подача POST /applications": {
+      "requests": 192,
+      "failures": 0,
+      "p50_ms": 6.0,
+      "p95_ms": 12.0,
+      "max_ms": 20.841999910771847
+    },
+    "S3 мои заявки /my": {
+      "requests": 594,
+      "failures": 0,
+      "p50_ms": 4.0,
+      "p95_ms": 7.0,
+      "max_ms": 11.138099944218993
+    },
+    "карточка /v/{id}": {
+      "requests": 406,
+      "failures": 0,
+      "p50_ms": 3.0,
+      "p95_ms": 6.0,
+      "max_ms": 13.293700059875846
+    }
+  },
+  "nfr01_passed": true
+}
