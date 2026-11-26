@@ -41,6 +41,7 @@ LABS = [
     ("lz5", 5, "ЛЗ5_WBS_релизы_зависимости.docx"),
     ("lz6", 6, "ЛЗ6_Прогноз_сроков_Монте-Карло.docx"),
     ("lz7", 7, "ЛЗ7_Риски_угрозы_соответствие.docx"),
+    ("lz8", 8, "ЛЗ8_SoW_SLA_бюджет.docx"),
 ]
 BLIP = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
@@ -211,6 +212,43 @@ def risk_data() -> dict:
                               if v["vulns"]}}}
 
 
+def summaries() -> dict:
+    """Короткие сводки для разделов ЛЗ 8+: плитки, таблицы и картинки берутся из тех же моделей, что и отчёты."""
+    out = {}
+    import budget_model as bm
+
+    measured = json.loads((ROOT / "docs" / "contract" / "slo-measured.json").read_text(encoding="utf-8"))
+    b, u = bm.budget_12m(), bm.unit_economics()
+    out["lz8"] = {
+        "eyebrow": "Неделя 8", "title": "SoW, SLO/SLA и бюджет на 12 месяцев",
+        "lead": "Техническое задание фиксирует результаты, границы, приёмку, изменения и права на код. Для трёх "
+                "ключевых сценариев студента заданы SLO с бюджетом ошибок, базовые значения замерены на работающей "
+                "системе. Бюджет эксплуатации и сравнение вариантов размещения считаются из официальных прайсов.",
+        "tiles": [
+            {"label": "Эксплуатация в месяц", "value": bm.fmt(b["monthly"]), "hint": "с резервом 10 %"},
+            {"label": "Первые 12 месяцев", "value": bm.fmt(b["total"]),
+             "hint": f"включая {bm.fmt(b['one_time'])} разовых"},
+            {"label": "Точка схождения", "value": f"{u['break_even_users']:.0f} польз./мес",
+             "hint": f"ожидается {u['mau']}"},
+            {"label": "SLA доступности", "value": "99,0 %", "hint": "SLO 99,5 %, окно 08:00–20:00"},
+        ],
+        "tables": [
+            {"title": "SLO трёх сценариев и замер", "cols": ["Сценарий", "Цель", "Замер p95", "Успешно"],
+             "rows": [["Каталог мест", "p95 ≤ 800 мс, ≥ 99,5 %", f"{measured['S1_catalog']['p95_ms']} мс",
+                       f"{measured['S1_catalog']['success'] * 100:.0f} %"],
+                      ["Подача заявки", "p95 ≤ 1000 мс, ≥ 99,5 %", f"{measured['S2_apply']['p95_ms']} мс",
+                       f"{measured['S2_apply']['success'] * 100:.0f} %"],
+                      ["Мои заявки и статус", "p95 ≤ 800 мс, ≥ 99,0 %",
+                       f"{measured['S3_my_applications']['p95_ms']} мс",
+                       f"{measured['S3_my_applications']['success'] * 100:.0f} %"]]},
+            {"title": "Размещение на 3 года", "cols": ["Вариант", "В месяц", "3 года"],
+             "rows": [[r["name"], bm.fmt(r["monthly"]), bm.fmt(r["total_3y"])] for r in bm.hosting_3y()]},
+        ],
+        "images": ["hosting-3y.png"],
+    }
+    return out
+
+
 def git_sha() -> str:
     sha = os.environ.get("GITHUB_SHA")
     if sha:
@@ -250,6 +288,7 @@ def main() -> None:
     pictures = [ROOT / "docs" / "planning" / f for f in ("wbs.png", "releases.png", "dependencies.png", "capacity.png")]
     pictures += [ROOT / "analytics" / f for f in ("forecast-slide.png", "fig-forecast.png")]
     pictures += [ROOT / "docs" / "risk" / f for f in ("heatmap.png", "threat-model.png")]
+    pictures += [ROOT / "docs" / "contract" / "hosting-3y.png"]
     for src in pictures:
         shutil.copy(src, assets / src.name)
     for src, kind, label in [(ROOT / "analytics" / "monte_carlo.ipynb", "Jupyter", "Notebook Монте-Карло (выполнен)"),
@@ -279,6 +318,7 @@ def main() -> None:
         "planning": planning_data(),
         "forecast": forecast_data(),
         "risk": risk_data(),
+        "summary": summaries(),
         "backlog": backlog,
         "nfr": yaml.safe_load((req / "nfr.yaml").read_text(encoding="utf-8")),
         "adr": [{"id": p.stem[:4], "html": md_html(p)} for p in sorted((ROOT / "docs" / "adr").glob("0*.md"))

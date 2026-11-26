@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26",
+  "environment": "in-process TestClient, SQLite, демо-база + 200 вакансий; сеть не учитывается",
+  "S1_catalog": {
+    "n": 200,
+    "success": 1.0,
+    "p50_ms": 9.7,
+    "p95_ms": 13.1,
+    "max_ms": 46.0
+  },
+  "S2_apply": {
+    "n": 200,
+    "success": 1.0,
+    "p50_ms": 18.3,
+    "p95_ms": 22.6,
+    "max_ms": 96.1
+  },
+  "S3_my_applications": {
+    "n": 200,
+    "success": 1.0,
+    "p50_ms": 40.1,
+    "p95_ms": 49.6,
+    "max_ms": 78.5
+  }
+}

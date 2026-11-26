@@ -440,6 +440,17 @@
       ${report("lz7")}`;
   }
 
+  /* ---------------- ЛЗ 8+: общая сводка ---------------- */
+  function renderSummary(id) {
+    const S = D.summary[id];
+    if (!S) return;
+    $("#" + id).innerHTML = header(id, S.eyebrow, S.title, S.lead) + tiles(S.tiles) +
+      (S.images || []).map((src) => `<figure class="card figure" style="margin-top:16px"><img src="assets/${esc(src)}" alt="" loading="lazy"></figure>`).join("") +
+      (S.tables || []).map((t) => `<h3 class="sub">${esc(t.title)}</h3>` +
+        table(t.cols.map((c, i) => ({ label: c, get: (r) => r[i] })), t.rows, { scroll: t.rows.length > 8 })).join("") +
+      report(id);
+  }
+
   /* ---------------- Базы данных ---------------- */
   function renderDb() {
     const db = D.db;
@@ -566,6 +577,7 @@ python -m uvicorn app.main:app --port 8000</code></pre>
   renderLz5();
   renderLz6();
   renderLz7();
+  Object.keys(D.summary || {}).forEach(renderSummary);
   renderDb();
   renderAdr();
   renderFiles();
