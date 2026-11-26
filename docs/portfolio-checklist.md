@@ -17,7 +17,7 @@
 | 7 | RAID-журнал, модель угроз, чек-лист соответствия, отчёт Trivy/gitleaks | `docs/lz7-risks.md`, `docs/risk/` | ✅ (pre-mortem — провести командой) |
 | 8 | SoW, SLA/SLO, бюджет и юнит-экономика | `docs/lz8-contract.md`, `docs/contract/`, `finance/budget_model.py` | ✅ (рубежный контроль — защита командой) |
 | 9 | Метрики потока за 2 спринта, протоколы ретро | `docs/sprints/` | ⬜ |
-| 10 | CI/CD-пайплайн, DORA-дашборд, чек-лист отката | `.github/workflows/`, `docs/dora.md` | 🟡 CI есть (lint + tests) |
+| 10 | CI/CD-пайплайн, DORA-дашборд, чек-лист отката | `.github/workflows/`, `docs/lz10-delivery.md`, `docs/delivery/` | ✅ (защиту ветки включить владельцу) |
 | 11 | План тестирования, протокол UAT, postmortem, runbook | `docs/quality/` | ⬜ |
 | 12 | Карточка AI-функции, eval-набор, расчёт стоимости инференса | `docs/ai-feature/` | ⬜ |
 | 13 | Автоматизация PM-процесса + журнал проверки | `scripts/pm_assistant/` | ⬜ |

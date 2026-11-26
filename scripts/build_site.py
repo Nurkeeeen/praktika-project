@@ -42,6 +42,7 @@ LABS = [
     ("lz6", 6, "ЛЗ6_Прогноз_сроков_Монте-Карло.docx"),
     ("lz7", 7, "ЛЗ7_Риски_угрозы_соответствие.docx"),
     ("lz8", 8, "ЛЗ8_SoW_SLA_бюджет.docx"),
+    ("lz10", 10, "ЛЗ10_CI_CD_DORA_релиз.docx"),
 ]
 BLIP = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
@@ -246,6 +247,30 @@ def summaries() -> dict:
         ],
         "images": ["hosting-3y.png"],
     }
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import dora
+
+    d = dora.compute(json.loads((ROOT / "docs" / "delivery" / "github-snapshot.json").read_text(encoding="utf-8")))
+    lv = d["levels"]
+    out["lz10"] = {
+        "eyebrow": "Неделя 10", "title": "CI/CD, правила ветки, DORA и план релиза",
+        "lead": "Конвейер GitHub Actions: lint → тесты → проверка уязвимостей по OSV → сборка архива релиза с "
+                "контрольной суммой. Метрики DORA считает скрипт по реальным данным GitHub API — и они честно "
+                "показывают главную проблему: работа копится в долгоживущей ветке и не попадает в main.",
+        "tiles": [
+            {"label": "Развёртываний", "value": str(d["deployments"]), 
+             "hint": f"за {d['period']['weeks']} нед. · {lv['deploy_per_week']}"},
+            {"label": "Время изменений", "value": dora.hours(d["lead_time_with_open_h"]),
+             "hint": f"с учётом открытых PR · {lv['lead_time_with_open_h']}"},
+            {"label": "Доля неудачных", "value": f"{d['failed_changes']} из {d['changes_main']}", "hint": lv["cfr"]},
+            {"label": "Уязвимостей в зависимостях", "value": "0", "hint": "pip-audit по OSV, 26.11.2026"},
+        ],
+        "tables": [{"title": "Два улучшения", "cols": ["Что делаем", "Цель"], "rows": [
+            ["Маленькие PR, слияние за 1–2 дня, ревью за 1 рабочий день", "время изменений ≤ 7 дней (High)"],
+            ["Автоматическое развёртывание после слияния: Pages, затем стенд", "≥ 1 развёртывания в неделю (High)"],
+        ]}],
+        "images": ["dora.png"],
+    }
     return out
 
 
@@ -288,7 +313,7 @@ def main() -> None:
     pictures = [ROOT / "docs" / "planning" / f for f in ("wbs.png", "releases.png", "dependencies.png", "capacity.png")]
     pictures += [ROOT / "analytics" / f for f in ("forecast-slide.png", "fig-forecast.png")]
     pictures += [ROOT / "docs" / "risk" / f for f in ("heatmap.png", "threat-model.png")]
-    pictures += [ROOT / "docs" / "contract" / "hosting-3y.png"]
+    pictures += [ROOT / "docs" / "contract" / "hosting-3y.png", ROOT / "docs" / "delivery" / "dora.png"]
     for src in pictures:
         shutil.copy(src, assets / src.name)
     for src, kind, label in [(ROOT / "analytics" / "monte_carlo.ipynb", "Jupyter", "Notebook Монте-Карло (выполнен)"),

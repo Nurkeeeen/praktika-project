@@ -1,0 +1,36 @@
+name: DORA-метрики
+
+# ЗС 10: раз в неделю пересчитывает четыре метрики DORA по API GitHub и выкладывает дашборд
+# в сводку запуска и в артефакт. Токен — встроенный GITHUB_TOKEN, только чтение.
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # понедельник 09:00 по Астане
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+jobs:
+  dora:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib
+      - name: Пересчитать метрики
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/dora.py
+      - name: Сводка
+        run: python scripts/dora.py --offline --summary >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dora-${{ github.run_number }}
+          path: |
+            docs/delivery/dora.json
+            docs/delivery/dora.png
+            docs/delivery/github-snapshot.json

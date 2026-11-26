@@ -1,0 +1,72 @@
+{
+ "period": {
+  "from": "2026-09-24",
+  "to": "2026-11-26",
+  "weeks": 8.9
+ },
+ "deployments": 0,
+ "deploy_per_week": 0.0,
+ "lead_time_h": 0.32722222222222225,
+ "lead_times": [
+  {
+   "pr": 1,
+   "hours": 0.32722222222222225
+  }
+ ],
+ "lead_time_with_open_h": 755.6806944444444,
+ "inflight": [
+  {
+   "pr": 28,
+   "hours": 1511.0341666666666,
+   "open": true
+  }
+ ],
+ "changes_main": 2,
+ "failed_changes": 0,
+ "cfr": 0.0,
+ "mttr_h": null,
+ "open_prs": [
+  {
+   "pr": 28,
+   "title": "Feature/зс5 6 планирование",
+   "age_days": 48
+  }
+ ],
+ "runs_total": 6,
+ "runs_failed": 0,
+ "runs_by_workflow": {
+  "CI": {
+   "success": 4,
+   "failure": 0,
+   "other": 0
+  },
+  "Бэклог → Issues": {
+   "success": 2,
+   "failure": 0,
+   "other": 0
+  }
+ },
+ "timeline": [
+  {
+   "sha": "c283957",
+   "at": "2026-09-24T12:13:34+00:00",
+   "ok": true,
+   "deployed": false,
+   "failed": []
+  },
+  {
+   "sha": "b27a237",
+   "at": "2026-09-24T12:25:35+00:00",
+   "ok": true,
+   "deployed": false,
+   "failed": []
+  }
+ ],
+ "levels": {
+  "deploy_per_week": "Low",
+  "lead_time_h": "Elite",
+  "cfr": "Elite",
+  "mttr_h": "нет данных",
+  "lead_time_with_open_h": "Low"
+ }
+}

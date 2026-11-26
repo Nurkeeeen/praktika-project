@@ -1,0 +1,134 @@
+{
+ "repo": "Nurkeeeen/praktika-project",
+ "fetched_at": "2026-11-26T11:40:55Z",
+ "pulls": [
+  {
+   "number": 28,
+   "title": "Feature/зс5 6 планирование",
+   "state": "open",
+   "base": "main",
+   "head": "feature/зс5-6-планирование",
+   "created_at": "2026-10-08T12:45:32Z",
+   "merged_at": null,
+   "closed_at": null,
+   "merge_commit_sha": "777837f05185a5522eae3a0248e46b2c3417f360",
+   "commits": [
+    {
+     "sha": "27ec85cb35b9acb2291f7fbc9a6bc3009fe06661",
+     "date": "2026-09-24T12:38:52Z"
+    },
+    {
+     "sha": "1a657cccbcbbc9e111aa5e27a3bcb94c49000be0",
+     "date": "2026-10-01T11:44:08Z"
+    },
+    {
+     "sha": "bbea1555edd0968e71aa2a918817792ac08fc6a5",
+     "date": "2026-10-08T11:55:46Z"
+    },
+    {
+     "sha": "a7bed7bb61acd219196e2b980049c84e48ca4c89",
+     "date": "2026-10-08T12:08:06Z"
+    },
+    {
+     "sha": "e62cda4e1298210352e12513017f57cec28a7815",
+     "date": "2026-10-08T12:20:56Z"
+    }
+   ]
+  },
+  {
+   "number": 1,
+   "title": "Docs/зс4 требования",
+   "state": "closed",
+   "base": "main",
+   "head": "docs/зс4-требования",
+   "created_at": "2026-09-24T12:18:20Z",
+   "merged_at": "2026-09-24T12:20:43Z",
+   "closed_at": "2026-09-24T12:20:43Z",
+   "merge_commit_sha": "b27a23705eafaa4b4a1aa736b28180e722c060fd",
+   "commits": [
+    {
+     "sha": "92f61944434493eee6218e52771edfdc4e6b4a2a",
+     "date": "2026-09-24T12:01:05Z"
+    },
+    {
+     "sha": "9d13db4055dfab34ed83dcb15123067aef5279f6",
+     "date": "2026-09-24T12:09:19Z"
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": 37779182007,
+   "name": "CI",
+   "path": ".github/workflows/ci.yml",
+   "event": "pull_request",
+   "branch": "feature/зс5-6-планирование",
+   "sha": "e62cda4e1298210352e12513017f57cec28a7815",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-10-08T12:45:36Z",
+   "updated_at": "2026-10-08T12:46:02Z"
+  },
+  {
+   "id": 35998901747,
+   "name": "Бэклог → Issues",
+   "path": ".github/workflows/backlog-to-issues.yml",
+   "event": "workflow_dispatch",
+   "branch": "main",
+   "sha": "b27a23705eafaa4b4a1aa736b28180e722c060fd",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-09-24T12:24:54Z",
+   "updated_at": "2026-09-24T12:25:35Z"
+  },
+  {
+   "id": 35998806933,
+   "name": "Бэклог → Issues",
+   "path": ".github/workflows/backlog-to-issues.yml",
+   "event": "workflow_dispatch",
+   "branch": "main",
+   "sha": "b27a23705eafaa4b4a1aa736b28180e722c060fd",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-09-24T12:24:00Z",
+   "updated_at": "2026-09-24T12:24:11Z"
+  },
+  {
+   "id": 35998468356,
+   "name": "CI",
+   "path": ".github/workflows/ci.yml",
+   "event": "push",
+   "branch": "main",
+   "sha": "b27a23705eafaa4b4a1aa736b28180e722c060fd",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-09-24T12:20:49Z",
+   "updated_at": "2026-09-24T12:21:10Z"
+  },
+  {
+   "id": 35998219662,
+   "name": "CI",
+   "path": ".github/workflows/ci.yml",
+   "event": "pull_request",
+   "branch": "docs/зс4-требования",
+   "sha": "9d13db4055dfab34ed83dcb15123067aef5279f6",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-09-24T12:18:25Z",
+   "updated_at": "2026-09-24T12:18:46Z"
+  },
+  {
+   "id": 35994354762,
+   "name": "CI",
+   "path": ".github/workflows/ci.yml",
+   "event": "push",
+   "branch": "main",
+   "sha": "c2839573afce2cad82f0393cd1713b45274ebe5d",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-09-24T11:40:08Z",
+   "updated_at": "2026-09-24T12:13:34Z"
+  }
+ ]
+}
