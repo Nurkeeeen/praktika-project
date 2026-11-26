@@ -1,0 +1,886 @@
+{
+ "repo": "Nurkeeeen/praktika-project",
+ "fetched_at": "2026-11-26T12:10:45Z",
+ "issues": [
+  {
+   "number": 27,
+   "title": "[ЗС-4] S20 Интерфейс на казахском и русском",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:31Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 26,
+   "title": "[ЗС-4] S19 Spike: способ входа (университетская почта или SSO)",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:30Z",
+   "closed_at": null,
+   "labels": [
+    "type:spike",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 25,
+   "title": "[ЗС-4] S18 Выгрузка распределения для приказа о практике",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:29Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 24,
+   "title": "[ЗС-4] S17 Ежемесячная сводка для спонсора",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:28Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 23,
+   "title": "[ЗС-4] S16 Роли и разграничение доступа",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:27Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 22,
+   "title": "[ЗС-4] S15 Согласие на обработку персональных данных",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:26Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 21,
+   "title": "[ЗС-4] S14 Импорт текущей Excel-таблицы заявок",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:25Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 20,
+   "title": "[ЗС-4] S13 Загрузка отчёта о практике",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:24Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 19,
+   "title": "[ЗС-4] S12 Напоминание о сроке отчёта",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:23Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 18,
+   "title": "[ЗС-4] S11 Куратор видит своих студентов и сроки отчётов",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:22Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 17,
+   "title": "[ЗС-4] S10 Уведомление студента о смене статуса",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:21Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 16,
+   "title": "[ЗС-4] S09 Работодатель отмечает итог отбора по ссылке",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:20Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 15,
+   "title": "[ЗС-4] S08 Передача пакета заявок работодателю",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:19Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 14,
+   "title": "[ЗС-4] S07 Очередь новых заявок для методиста",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:18Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:skeleton",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 13,
+   "title": "[ЗС-4] S06 Отзыв заявки студентом",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:17Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 12,
+   "title": "[ЗС-4] S05 Студент видит статус своих заявок",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:16Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:skeleton",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 11,
+   "title": "[ЗС-4] S04 Подача заявки на вакансию",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:15Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:skeleton",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 10,
+   "title": "[ЗС-4] S03 Подбор вакансий по навыкам студента",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:14Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:medium",
+    "release:r2",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 9,
+   "title": "[ЗС-4] S02 Методист добавляет вакансию партнёра через форму",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:13Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:mvp",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 8,
+   "title": "[ЗС-4] S01 Список открытых мест практики с фильтрами",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:12Z",
+   "closed_at": null,
+   "labels": [
+    "type:story",
+    "priority:high",
+    "release:skeleton",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 7,
+   "title": "[ЗС-4] E6: Аналитика",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:11Z",
+   "closed_at": null,
+   "labels": [
+    "type:epic",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 6,
+   "title": "[ЗС-4] E5: Доступ, данные и соответствие",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:10Z",
+   "closed_at": null,
+   "labels": [
+    "type:epic",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 5,
+   "title": "[ЗС-4] E4: Практика и отчёты",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:09Z",
+   "closed_at": null,
+   "labels": [
+    "type:epic",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 4,
+   "title": "[ЗС-4] E3: Маршрутизация и статусы",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:08Z",
+   "closed_at": null,
+   "labels": [
+    "type:epic",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 3,
+   "title": "[ЗС-4] E2: Подача заявки",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:07Z",
+   "closed_at": null,
+   "labels": [
+    "type:epic",
+    "зс-4"
+   ]
+  },
+  {
+   "number": 2,
+   "title": "[ЗС-4] E1: Каталог вакансий",
+   "state": "open",
+   "created_at": "2026-09-24T12:25:06Z",
+   "closed_at": null,
+   "labels": [
+    "type:epic",
+    "зс-4"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "issue": 27,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:33Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 27,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:33Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 27,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:33Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 27,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:33Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 26,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:33Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 26,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:33Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 26,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:32Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 26,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:32Z",
+   "label": "type:spike"
+  },
+  {
+   "issue": 25,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:31Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 25,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:31Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 24,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:31Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 25,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:31Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 25,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:31Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 24,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:31Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 24,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:30Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 24,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:30Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 23,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:29Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 23,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:29Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 23,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:29Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 23,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:28Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 22,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:28Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 22,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:28Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 22,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:28Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 22,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:27Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 21,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:27Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 21,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:27Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 21,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:27Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 21,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:27Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 20,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:26Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 20,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:26Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 20,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:25Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 19,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:25Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 20,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:25Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 19,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:25Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 19,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:25Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 19,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:24Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 18,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:24Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 18,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:23Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 18,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:23Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 18,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:23Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 17,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:23Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 17,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:23Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 17,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:22Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 16,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:22Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 17,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:22Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 16,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:22Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 16,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:22Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 16,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:22Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 15,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:21Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 15,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:21Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 15,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:21Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 15,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:21Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 14,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:20Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 14,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:20Z",
+   "label": "release:skeleton"
+  },
+  {
+   "issue": 14,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:20Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 14,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:20Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 13,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:19Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 13,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:19Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 13,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:19Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 13,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:18Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 12,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:18Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 12,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:18Z",
+   "label": "release:skeleton"
+  },
+  {
+   "issue": 12,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:18Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 12,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:17Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 11,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:17Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 11,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:17Z",
+   "label": "release:skeleton"
+  },
+  {
+   "issue": 11,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:17Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 11,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:17Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 10,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:16Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 10,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:16Z",
+   "label": "release:r2"
+  },
+  {
+   "issue": 10,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:15Z",
+   "label": "priority:medium"
+  },
+  {
+   "issue": 10,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:15Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 9,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:15Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 9,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:15Z",
+   "label": "release:mvp"
+  },
+  {
+   "issue": 9,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:14Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 9,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:14Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 8,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:13Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 8,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:13Z",
+   "label": "release:skeleton"
+  },
+  {
+   "issue": 8,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:13Z",
+   "label": "priority:high"
+  },
+  {
+   "issue": 8,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:13Z",
+   "label": "type:story"
+  },
+  {
+   "issue": 7,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:12Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 7,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:12Z",
+   "label": "type:epic"
+  },
+  {
+   "issue": 5,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:11Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 6,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:11Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 5,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:11Z",
+   "label": "type:epic"
+  },
+  {
+   "issue": 6,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:11Z",
+   "label": "type:epic"
+  },
+  {
+   "issue": 4,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:09Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 4,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:09Z",
+   "label": "type:epic"
+  },
+  {
+   "issue": 3,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:09Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 3,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:08Z",
+   "label": "type:epic"
+  },
+  {
+   "issue": 2,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:07Z",
+   "label": "зс-4"
+  },
+  {
+   "issue": 2,
+   "event": "labeled",
+   "at": "2026-09-24T12:25:07Z",
+   "label": "type:epic"
+  }
+ ]
+}

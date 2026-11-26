@@ -1,0 +1,37 @@
+# ЗС 9: два спринта. План составлен 26.11.2026; обзор и ретро заполняет КОМАНДА по итогам спринта —
+# поля review и retro остаются пустыми (null), пока спринт не прошёл. Метрики — только из выгрузки
+# python scripts/flow_metrics.py --name sprintN --from <начало> --to <конец>, не вручную.
+#
+# Ёмкость: ~12,6 фокус-часа в неделю на команду (capacity ЛЗ 5, нед. 12–13). Большинство историй MVP уже
+# написано в ветках, но не слито и не проверено по DoD — поэтому основная работа спринтов: довести до «Готово».
+sprints:
+  - id: 1
+    dates: {start: "2026-11-27", end: "2026-12-03"}
+    goal: "Сделанное — в main и видно пользователям: ветки слиты, сайт опубликован, истории ходячего скелета закрыты по DoD"
+    goal_check: "Сайт проекта отвечает 200; в main нет открытых PR старше 2 дней; S01, S04, S05, S07 закрыты"
+    capacity_h: 12.6
+    items:
+      - {issue: null, title: "Слить PR #28 и ветки веб-интерфейса, ЛЗ 8–12 (улучшение 1, ЛЗ 10)", sp: 2, owner: BA}
+      - {issue: 8, title: "S01 Список открытых мест практики с фильтрами — проверка DoD", sp: 3, owner: BA}
+      - {issue: 11, title: "S04 Подача заявки на вакансию — проверка DoD", sp: 5, owner: PM}
+      - {issue: 12, title: "S05 Студент видит статус своих заявок — проверка DoD", sp: 3, owner: PM}
+      - {issue: 14, title: "S07 Очередь новых заявок для методиста — проверка DoD", sp: 3, owner: BA}
+      - {issue: null, title: "P2 Нагрузочный тест NFR-01 в CI перед релизом (postmortem)", sp: 2, owner: BA}
+    review: null      # {date, done: [номера], not_done: [номера], goal_met: true/false, feedback: "..."}
+    retro: null       # {went_well: [...], to_improve: [...], action: {what, metric, baseline, target, owner, due}}
+    metrics: null     # путь к docs/flow/flow-sprint1.json после выгрузки
+  - id: 2
+    dates: {start: "2026-12-04", end: "2026-12-10"}
+    goal: "UAT с другой командой пройден без блокирующих дефектов, версия v0.2.0 собрана в CI"
+    goal_check: "Протокол UAT подписан; блокирующих дефектов 0; тег v0.2.0 и артефакт CI есть"
+    capacity_h: 12.6
+    items:
+      - {issue: null, title: "Провести UAT с другой командой по протоколу ЛЗ 11", sp: 3, owner: BA}
+      - {issue: null, title: "Исправить дефекты UAT (резерв)", sp: 3, owner: PM}
+      - {issue: 15, title: "S08 Передача пакета заявок работодателю — проверка DoD", sp: 5, owner: PM}
+      - {issue: 22, title: "S15 Согласие на обработку ПДн — проверка DoD", sp: 2, owner: BA}
+      - {issue: 23, title: "S16 Роли и разграничение доступа — проверка DoD", sp: 8, owner: PM}
+      - {issue: null, title: "P3 ADR о базе для пилота (postmortem)", sp: 1, owner: PM}
+    review: null
+    retro: null
+    metrics: null

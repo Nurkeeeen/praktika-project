@@ -29,7 +29,8 @@ LABELS = {
     "priority:high": "B60205", "priority:medium": "D93F0B", "priority:low": "C2E0C6",
     "release:skeleton": "F76707", "release:mvp": "FAB005", "release:r2": "4DABF7", "release:later": "ADB5BD",
     "зс-4": "EDEDED", "зс-7": "EDEDED", "зс-11": "EDEDED",
-    "postmortem": "5319E7", "type:task": "0E8A16", "risk": "B60205",
+    "postmortem": "5319E7", "status:ready": "FEF2C0", "status:in-progress": "1D76DB", "status:review": "8A5CF5",
+    "blocked": "000000", "type:task": "0E8A16", "risk": "B60205",
 }
 
 

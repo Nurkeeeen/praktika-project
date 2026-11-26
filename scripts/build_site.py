@@ -42,6 +42,7 @@ LABS = [
     ("lz6", 6, "ЛЗ6_Прогноз_сроков_Монте-Карло.docx"),
     ("lz7", 7, "ЛЗ7_Риски_угрозы_соответствие.docx"),
     ("lz8", 8, "ЛЗ8_SoW_SLA_бюджет.docx"),
+    ("lz9", 9, "ЛЗ9_Процесс_спринты_метрики_потока.docx"),
     ("lz10", 10, "ЛЗ10_CI_CD_DORA_релиз.docx"),
     ("lz11", 11, "ЛЗ11_Качество_UAT_postmortem.docx"),
 ]
@@ -272,6 +273,31 @@ def summaries() -> dict:
         ]}],
         "images": ["dora.png"],
     }
+    fl = ROOT / "docs" / "flow"
+    base = json.loads((fl / "flow-baseline.json").read_text(encoding="utf-8"))
+    wf = yaml.safe_load((fl / "workflow.yaml").read_text(encoding="utf-8"))
+    spr = yaml.safe_load((fl / "sprints.yaml").read_text(encoding="utf-8"))["sprints"]
+    out["lz9"] = {
+        "eyebrow": "Неделя 9", "title": "Процесс, два спринта и метрики потока",
+        "lead": "Колонки, WIP-лимиты, политики, DoR и DoD; метрики потока выгружаются из GitHub Issues скриптом. "
+                "Исходная выгрузка честно показывает: задачи с сентября стоят в бэклоге, трекер не отражает работу, "
+                "а сделанный код ждёт слияния — поэтому первый спринт про «довести до Готово».",
+        "tiles": [
+            {"label": "Задач в трекере", "value": str(base["items"]), "hint": f"закрыто: {base['done']}"},
+            {"label": "Throughput", "value": f"{base['throughput_avg']:.0f} в неделю", "hint": "выгрузка 26.11.2026"},
+            {"label": "WIP-лимит", "value": "2 + 2", "hint": "«В работе» и «Ревью»"},
+            {"label": "Узкое место", "value": "Бэклог",
+             "hint": f"{base['avg_days_in_column']['backlog']} дн. в среднем"},
+        ],
+        "tables": [
+            {"title": "Колонки и политики", "cols": ["Колонка", "WIP", "Политика"],
+             "rows": [[c["name"], str(c["wip"] or "—"), c["policy"]] for c in wf["columns"]]},
+            {"title": "Спринты", "cols": ["Спринт", "Даты", "Цель"],
+             "rows": [[str(x["id"]), f"{x['dates']['start']} — {x['dates']['end']}", x["goal"]] for x in spr]},
+        ],
+        "images": ["cfd-baseline.png"],
+    }
+
     q = ROOT / "docs" / "quality"
     load = json.loads((q / "load" / "summary.json").read_text(encoding="utf-8"))
     uat = yaml.safe_load((q / "uat.yaml").read_text(encoding="utf-8"))["scenarios"]
@@ -340,7 +366,8 @@ def main() -> None:
     pictures = [ROOT / "docs" / "planning" / f for f in ("wbs.png", "releases.png", "dependencies.png", "capacity.png")]
     pictures += [ROOT / "analytics" / f for f in ("forecast-slide.png", "fig-forecast.png")]
     pictures += [ROOT / "docs" / "risk" / f for f in ("heatmap.png", "threat-model.png")]
-    pictures += [ROOT / "docs" / "contract" / "hosting-3y.png", ROOT / "docs" / "delivery" / "dora.png"]
+    pictures += [ROOT / "docs" / "contract" / "hosting-3y.png", ROOT / "docs" / "delivery" / "dora.png",
+                 ROOT / "docs" / "flow" / "cfd-baseline.png"]
     for src in pictures:
         shutil.copy(src, assets / src.name)
     for src, kind, label in [(ROOT / "analytics" / "monte_carlo.ipynb", "Jupyter", "Notebook Монте-Карло (выполнен)"),

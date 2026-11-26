@@ -16,7 +16,7 @@
 | 6 | Покер планирования на 10 историях | `analytics/planning_poker.csv` | 🟡 шаблон готов, провести командой |
 | 7 | RAID-журнал, модель угроз, чек-лист соответствия, отчёт Trivy/gitleaks | `docs/lz7-risks.md`, `docs/risk/` | ✅ (pre-mortem — провести командой) |
 | 8 | SoW, SLA/SLO, бюджет и юнит-экономика | `docs/lz8-contract.md`, `docs/contract/`, `finance/budget_model.py` | ✅ (рубежный контроль — защита командой) |
-| 9 | Метрики потока за 2 спринта, протоколы ретро | `docs/sprints/` | ⬜ |
+| 9 | Метрики потока за 2 спринта, протоколы ретро | `docs/lz9-flow.md`, `docs/flow/` | 🟡 процесс, исходные метрики и план готовы; провести 2 спринта и ретро |
 | 10 | CI/CD-пайплайн, DORA-дашборд, чек-лист отката | `.github/workflows/`, `docs/lz10-delivery.md`, `docs/delivery/` | ✅ (защиту ветки включить владельцу) |
 | 11 | План тестирования, протокол UAT, postmortem, runbook | `docs/lz11-quality.md`, `docs/quality/` | ✅ (UAT — провести с другой командой) |
 | 12 | Карточка AI-функции, eval-набор, расчёт стоимости инференса | `docs/ai-feature/` | ⬜ |
