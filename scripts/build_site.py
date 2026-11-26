@@ -45,6 +45,7 @@ LABS = [
     ("lz9", 9, "ЛЗ9_Процесс_спринты_метрики_потока.docx"),
     ("lz10", 10, "ЛЗ10_CI_CD_DORA_релиз.docx"),
     ("lz11", 11, "ЛЗ11_Качество_UAT_postmortem.docx"),
+    ("lz12", 12, "ЛЗ12_AI-функция_eval_стоимость.docx"),
 ]
 BLIP = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
@@ -324,6 +325,33 @@ def summaries() -> dict:
              "rows": [[s["id"], s["role"], s["title"], s["expected"]] for s in uat]},
         ],
     }
+    sys.path.insert(0, str(ROOT / "analytics" / "ai_extract"))
+    import cost
+
+    ai = ROOT / "docs" / "ai-feature"
+    res = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ai.glob("eval-results-*.json"))]
+    best = max(res, key=lambda r: r["llm"]["field_accuracy"])
+    rules = best["baseline_rules"]
+    out["lz12"] = {
+        "eyebrow": "Неделя 12", "title": "AI-функция: eval, стоимость, риски и решение",
+        "lead": "Кандидат — предзаполнение формы вакансии по письму работодателя. 32 письма с эталонами, реальный "
+                "замер на открытых моделях через llama.cpp, стоимость по официальным ценам и решение ADR-005. "
+                "Честный итог: маленькие локальные модели пока уступают правилам без AI.",
+        "tiles": [
+            {"label": "Писем в eval", "value": str(best["n"]), "hint": "рус., каз., англ.; эталоны проверяет команда"},
+            {"label": "Правила без AI", "value": f"{rules['field_accuracy'] * 100:.0f} %", "hint": "точность полей"},
+            {"label": "Лучшая открытая модель", "value": f"{best['llm']['field_accuracy'] * 100:.0f} %",
+             "hint": best["model"].split(" (")[0]},
+            {"label": "Haiku 5.5 через API", "value": f"{cost.api_cost_per_email('Claude Haiku 5.5'):.2f} ₸",
+             "hint": "за письмо; но ПДн уходят за пределы РК"},
+        ],
+        "tables": [{"title": "Замер", "cols": ["Способ", "Точность полей", "F1 навыков", "Время ответа p95"],
+                    "rows": [["Правила без AI", f"{rules['field_accuracy'] * 100:.0f} %",
+                              f"{rules['skills_f1']:.2f}", "< 0,01 с"]]
+                    + [[r["model"].split(" (")[0], f"{r['llm']['field_accuracy'] * 100:.0f} %",
+                        f"{r['llm']['skills_f1']:.2f}", f"{r['latency_s']['p95']:.1f} с"] for r in res]}],
+        "images": ["eval-fields.png"],
+    }
     return out
 
 
@@ -367,7 +395,7 @@ def main() -> None:
     pictures += [ROOT / "analytics" / f for f in ("forecast-slide.png", "fig-forecast.png")]
     pictures += [ROOT / "docs" / "risk" / f for f in ("heatmap.png", "threat-model.png")]
     pictures += [ROOT / "docs" / "contract" / "hosting-3y.png", ROOT / "docs" / "delivery" / "dora.png",
-                 ROOT / "docs" / "flow" / "cfd-baseline.png"]
+                 ROOT / "docs" / "flow" / "cfd-baseline.png", ROOT / "docs" / "ai-feature" / "eval-fields.png"]
     for src in pictures:
         shutil.copy(src, assets / src.name)
     for src, kind, label in [(ROOT / "analytics" / "monte_carlo.ipynb", "Jupyter", "Notebook Монте-Карло (выполнен)"),
