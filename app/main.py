@@ -32,7 +32,7 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
     path = db_path or db.db_path()
     if str(path) != ":memory:" and not Path(path).exists():
         db.create_database(path).close()  # первый запуск — база с демо-данными
-    conn = db.connect(path)
+    conn = db.connect(path) if str(path) == ":memory:" else db.ThreadLocalConnection(path)
     db.init_schema(conn)  # догоняет схему на базе, созданной старой версией
     if not conn.execute("SELECT COUNT(*) FROM staff").fetchone()[0]:
         conn.executemany("INSERT INTO staff (full_name, email, role) VALUES (?,?,?)",

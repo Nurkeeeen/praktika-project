@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import os
 import sqlite3
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,10 +23,36 @@ def db_path() -> Path:
 
 
 def connect(path: Path | str | None = None) -> sqlite3.Connection:
-    conn = sqlite3.connect(path or db_path(), check_same_thread=False)
+    conn = sqlite3.connect(path or db_path(), check_same_thread=False, timeout=5)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 5000")  # запись ждёт до 5 с, а не падает с «database is locked»
     return conn
+
+
+class ThreadLocalConnection:
+    """Своё соединение SQLite на каждый поток сервера.
+
+    Инцидент ЗС 11 (docs/quality/postmortem-2026-11-26.md): одно соединение на все потоки пула FastAPI под
+    нагрузкой перемешивало запросы — существующий студент «не находился», вход и каталог отвечали 500.
+    Свойства sqlite3.Connection (execute, commit, row_factory…) прозрачно берутся у соединения текущего потока.
+    """
+
+    def __init__(self, path: Path | str) -> None:
+        self._path = path
+        self._local = threading.local()
+        first = connect(path)
+        first.execute("PRAGMA journal_mode = WAL")  # читатели не ждут писателя
+        self._local.conn = first
+
+    def _conn(self) -> sqlite3.Connection:
+        conn = getattr(self._local, "conn", None)
+        if conn is None:
+            conn = self._local.conn = connect(self._path)
+        return conn
+
+    def __getattr__(self, name: str):
+        return getattr(self._conn(), name)
 
 
 def init_schema(conn: sqlite3.Connection) -> None:
